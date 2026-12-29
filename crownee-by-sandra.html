@@ -318,6 +318,129 @@ footer p{font-size:.85rem}
 .bag-remove{border:0;background:transparent;color:var(--muted);font-size:1.05rem;cursor:pointer;min-width:36px;min-height:36px}
 @media(max-width:640px){.navlinks a:nth-child(2){display:inline-flex}.navlinks a:nth-child(1),.navlinks a:nth-child(3),.navlinks a:nth-child(4){display:none}}
 @media(max-width:640px){.logo span{display:none}.logo{font-size:.82rem;letter-spacing:.1em}}
+
+/* ===== Clear, visible writing: luxury black + champagne gold + nude =====
+   Rule used everywhere: near-black text on nude/cream, cream text on
+   black, and deep champagne gold only for prices, labels and accents. */
+:root{
+  --ink:#170c02; --espresso:#1c1106; --gold:#7a4a05; --gold-2:#eec97e; --gold-3:#f0dcb2;
+  --cream:#fffaf1; --cream-2:#f6ead2; --card:#ffffff; --line:#c9a86a; --muted:#43301c;
+}
+body{font-size:1rem;font-weight:500;line-height:1.65;color:var(--ink);background:var(--cream)}
+h1,h2,h3,h4,summary{color:var(--ink)}
+.eyebrow{color:var(--gold);font-size:.72rem;font-weight:800}
+.sec-head p,.hero p,.shop-note,.card p,.specs,.care p,.care li,.step p,
+.builder>p,.review-box p,details p,.ladder p,.frame-empty,
+.frame figcaption small,.bag-empty{color:var(--muted);font-weight:500}
+.sec-head p{font-size:.98rem}
+.hero p{font-size:1.02rem;color:#35240f}
+.hero h1 em,.sec-head h2 em,.care h2 em,.ladder h3 em{color:var(--gold)}
+.hero-facts{color:var(--ink);font-size:.76rem;font-weight:800}
+.hero-facts b{color:var(--gold)}
+.hero-social a{color:var(--ink);background:#ffffff;border:1.5px solid var(--gold);font-size:.9rem}
+.coming,.price-note{background:#140a02;color:#f5d98f;font-size:.74rem;font-weight:800}
+.price-note{border-color:var(--gold);font-size:.9rem}
+.marquee{background:#140a02;color:#f5d98f}
+.marquee-track{font-weight:700}
+.btn{font-size:.78rem;font-weight:800}
+.btn.gold{color:#170c02;background:linear-gradient(135deg,#f0d18a,#c99a3f);border-color:var(--gold)}
+.btn.ghost{border:2px solid var(--ink);color:var(--ink);background:#ffffff}
+.logo{color:var(--ink)}
+.logo span{color:var(--gold)}
+.navlinks a{color:var(--ink);font-size:.72rem;font-weight:800}
+.cat,.acc-cat{font-size:.76rem;font-weight:800}
+.cat{color:var(--ink);background:#ffffff;border:1.5px solid #a8824a}
+.cat[aria-pressed="true"],.inch-btn[aria-pressed="true"],.acc-cat[aria-pressed="true"]{
+  background:linear-gradient(135deg,#f0d18a,#c99a3f);border-color:var(--gold);color:#170c02}
+.tag{background:#140a02;color:#f5d98f;font-size:.66rem;font-weight:800}
+.card{background:#ffffff;border-color:#c9a86a}
+.card .cat-name,.acc-body .cat-name{color:var(--gold);font-size:.68rem;font-weight:800}
+.card h3{color:var(--ink)}
+.card p{font-size:.95rem}
+.specs{font-size:.8rem;border-color:#dcc08d}
+.price,.acc-price,.total b,.bag-item .bi-price,.ladder-row b{color:var(--gold)}
+.price{font-weight:800}
+.stock{color:#5c3d12;font-size:.8rem;font-weight:800}
+.stock::before{color:var(--gold)}
+.qty-row .qlabel,.inch-label{color:#5c3d12;font-size:.72rem;font-weight:800}
+.stepper{border:1.5px solid #a8824a;background:#fffaf1}
+.stepper button{color:var(--gold);font-weight:800}
+.stepper output{color:var(--ink);font-weight:800}
+.inch-btn{color:var(--ink);background:#ffffff;border:1.5px solid #a8824a;font-size:.92rem}
+.ladder{background:#ffffff;border-color:#a8824a}
+.ladder p{font-size:.94rem}
+.ladder-row span{color:var(--ink);background:#fffaf1;border-color:#c9a86a;font-size:.94rem;font-weight:600}
+.frame-empty b{color:var(--ink)}
+.frame-empty .crown{color:var(--gold)}
+.frame figcaption{color:var(--ink)}
+.care li::before{color:var(--gold);font-weight:800}
+.step{background:#ffffff;border-color:#c9a86a}
+.step .n{background:linear-gradient(135deg,#f0d18a,#c99a3f);color:#170c02}
+.step p{font-size:.94rem}
+.builder{background:#ffffff;border-color:#c9a86a}
+label{color:var(--ink);font-size:.74rem;font-weight:800}
+select,input,textarea{color:var(--ink);background:#ffffff;border:1.5px solid #a8824a;font-weight:600}
+input::placeholder,textarea::placeholder{color:#6b543a;opacity:1}
+.total{color:var(--ink);font-size:.84rem;font-weight:800}
+.copied{color:#146c2e;font-weight:800}
+.bag-box{background:#fffaf1;border-color:#a8824a}
+.bag-item{color:var(--ink);font-size:.96rem}
+.bag-remove{color:#5c3d12;font-weight:800}
+.stars{color:#9a6a14}
+.review-box{background:#fffaf1;border-color:#a8824a}
+.review-box p{font-size:.98rem}
+summary{color:var(--ink)}
+summary::after{color:var(--gold);font-weight:800}
+details p{font-size:.98rem}
+/* Dark sections: bright cream writing on luxury black */
+.why,.contact{background:#140a02;color:#fff6e6}
+.why .sec-head h2,.contact h2,.why-item h3,.contact-item h3{color:#fff6e6}
+.why .sec-head p,.why-item p,.contact p,.contact-item p{color:#f0dcb2}
+.why-item p,.contact-item p{font-size:.94rem;font-weight:500}
+.why-item,.contact-item{border-color:#8a6a35}
+.why-item .ic,.contact-item .ic,.contact h2 em{color:#f5d98f}
+.contact .eyebrow,.why .eyebrow,.acc .eyebrow{color:#f5d98f}
+.acc{background:radial-gradient(ellipse 80% 40% at 50% 0%,#3a2a16 0%,transparent 65%),linear-gradient(180deg,#17110b,#0d0803);color:#fff6e6}
+.acc .sec-head h2,.brand-strip h3,.acc-group-head h3{color:#fff6e6}
+.acc .sec-head h2 em,.brand-strip h3 em,.acc-group-head h3 em{color:#f5d98f}
+.acc .sec-head p,.acc-note,.brand-strip>p{color:#f0dcb2;font-weight:500}
+.acc-note{font-size:.94rem}
+.brand-strip{background:rgba(255,246,230,.07);border-color:#8a6a35}
+.brand-strip>p{font-size:.92rem}
+.mock span{color:#fff0d0;font-size:.78rem;font-weight:600}
+.mock span small{color:#e8cf9e;font-size:.72rem}
+.mock-tile b,.acc-tile b{color:#6e4204;font-size:.6rem;font-weight:800}
+.acc-cat{color:#fff0d0;border:1.5px solid #a8824a;background:rgba(255,246,230,.06)}
+.acc-group-head span{color:#f0dcb2;font-size:.9rem}
+.acc-card{background:#ffffff;color:var(--ink);border-color:#c9a86a}
+.acc-body h4{color:var(--ink)}
+.acc-body p,.acc-includes{color:var(--muted);font-weight:500}
+.acc-body p{font-size:.88rem}
+.acc-includes{font-size:.82rem;border-color:#dcc08d}
+.acc-brand{color:#5c3d12;background:#f8ecd2;border-color:var(--gold);font-size:.78rem;font-weight:700}
+.acc-price small{color:#5c3d12;font-size:.72rem;font-weight:800}
+.acc-ribbon{background:#140a02;color:#f5d98f;font-size:.62rem}
+.acc-card.bundle{background:linear-gradient(180deg,#241a10,#140a02);color:#fff6e6;border-color:#c99a3f}
+.acc-card.bundle .acc-body h4{color:#fff6e6}
+.acc-card.bundle p,.acc-card.bundle .acc-includes{color:#f0dcb2}
+.acc-card.bundle .acc-price{color:#f5d98f}
+.acc-card.bundle .acc-price small{color:#f0dcb2}
+.bag-bar{background:#140a02;color:#f5d98f;border-color:#c99a3f;font-size:.84rem}
+footer{background:#0d0601;color:#f0dcb2}
+footer .logo{color:#fff6e6}
+footer p{font-size:.94rem}
+footer a{color:#f5d98f}
+.btn.whatsapp,.navlinks a.nav-wa,.card .btn.wa-card,.wa-float{
+  background:#0e6e38;border-color:#0e6e38;color:#ffffff;font-weight:800}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,
+textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+::selection{background:#f0d18a;color:#170c02}
+@media(max-width:640px){
+  .logo{font-size:.82rem}
+  .navlinks a{font-size:.66rem}
+  .hero-facts{font-size:.72rem}
+  .price-note{font-size:.86rem;border-radius:22px}
+}
 </style>
 </head>
 <body>
