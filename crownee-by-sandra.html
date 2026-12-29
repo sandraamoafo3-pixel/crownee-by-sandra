@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="CROWNEÉ BY SANDRA — luxury 100% human hair wigs in all 11 textures: bone straight, body wave, loose wave, deep wave, water wave, loose deep wave, kinky straight, kinky curly, jerry curl, deep curly and pixie curls. 13x4 HD lace, 180% density, glueless. Bone straight priced by inches from 12 to 30 inch (AED 499–1,099), plus wig care & accessories and bundles. Pickup in Al Nahda, Sharjah and nationwide delivery across the UAE. All prices are on this site — no DM for price, shop and pre-order here. TikTok @crowneebysandra.">
+<meta name="description" content="CROWNEÉ BY SANDRA — luxury 100% human hair wigs in all 11 textures: bone straight, body wave, loose wave, deep wave, water wave, loose deep wave, kinky straight, kinky curly, jerry curl, deep curly and pixie curls. 13x4 HD lace, 180% density, glueless. Every texture priced by inches from 12 to 30 inch (AED 499–1,099), length chosen right on each card, plus wig care & accessories and bundles. Pickup in Al Nahda, Sharjah and nationwide delivery across the UAE. All prices are on this site — no DM for price, shop and pre-order here. TikTok @crowneebysandra.">
 <link rel="icon" href="data:,">
 <title>CROWNEÉ BY SANDRA — Luxury Human Hair Wigs, UAE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,10 +62,11 @@ main{max-width:1024px;margin:0 auto;padding:0 16px 64px}
 .card{overflow:hidden;border-radius:var(--radius);background:linear-gradient(180deg,#fffdf7,#fdf6e7);border:1.5px solid var(--border);box-shadow:0 10px 26px rgba(169,122,36,.10);display:flex;flex-direction:column}
 .card-photo{position:relative;aspect-ratio:4/3;background:var(--cream-soft)}
 .card-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
-/* Wig pictures are long portraits: tall frame, anchored to the bottom
-   so the full length and the tails of the wig always show */
-.card-photo.wig-photo{aspect-ratio:7/10}
-.card-photo.wig-photo img{object-position:center bottom}
+/* Wig dummies minimized in a square frame: the whole photo shows —
+   top of the head, full neck and shoulders, hair down both sides —
+   nothing cropped, and the full dummy fits on a phone screen */
+.card-photo.wig-photo{aspect-ratio:1/1;min-height:0;background:linear-gradient(180deg,#f7ecda,#f1e2cb)}
+.card-photo.wig-photo img{position:absolute;inset:0;object-fit:contain;object-position:center}
 .card-photo.care-photo{aspect-ratio:7/10}
 .card-photo.care-photo img{object-position:center}
 .ribbon{position:absolute;top:12px;left:12px;background:rgba(58,36,16,.88);color:var(--gold-soft);border-radius:999px;padding:4px 12px;font-size:.75rem;font-weight:700}
@@ -79,6 +80,11 @@ main{max-width:1024px;margin:0 auto;padding:0 16px 64px}
 .includes{margin-top:8px;background:var(--cream-soft);border-radius:14px;padding:8px 12px;font-size:.8rem;color:var(--dim)}
 .brand-line{margin-top:8px;font-size:.8rem;font-weight:700;color:var(--accent)}
 .variant{margin-top:12px;width:100%;min-height:44px;border-radius:999px;border:1.5px solid var(--border);background:#fff;padding:0 14px;font-weight:700;color:var(--text)}
+/* Length choice right on the wig card — no scrolling below to pick inches */
+.len-label{margin:10px 0 0;font-size:.875rem;font-weight:800;color:var(--accent)}
+.len-row{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.len-chip{flex:1 1 30%;min-height:44px;padding:6px 4px;border-radius:999px;border:1.5px solid var(--border);background:#fff;font-size:.9rem;font-weight:800;color:var(--text)}
+.len-chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent-soft),var(--accent));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(169,122,36,.25)}
 .order-row{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px}
 .qty{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .qty button{width:44px;height:44px;border:0;border-radius:50%;font-size:1.25rem;font-weight:700}
@@ -137,11 +143,14 @@ footer{margin-top:40px;text-align:center;font-size:.875rem;color:var(--dim)}
 footer .fname{font-size:1.125rem;font-weight:700;color:var(--accent)}
 footer p{margin:4px 0 0}
 footer a{font-weight:700;color:var(--accent)}
-.bag-bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(var(--bottom) + 14px);z-index:30;background:#3a2410;color:var(--gold-soft);border-radius:999px;padding:13px 24px;font-weight:800;text-decoration:none;box-shadow:0 14px 34px rgba(58,36,16,.35);transition:transform .3s ease;white-space:nowrap;max-width:94vw}
-.bag-bar.show{transform:translate(-50%,0)}
+.bag-bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(var(--bottom) + 76px);z-index:30;background:#3a2410;color:var(--gold-soft);border-radius:999px;padding:13px 24px;font-weight:800;text-decoration:none;box-shadow:0 14px 34px rgba(58,36,16,.35);transition:transform .3s ease;white-space:nowrap;max-width:94vw}
+.bag-bar{display:none}
+.bag-bar.show{display:block;transform:translate(-50%,0)}
 /* Falling crowns when the shop opens, like Pearl & Yarn's falling hearts */
 .crown-fall{position:fixed;top:-40px;z-index:9999;pointer-events:none;animation-name:crownFall;animation-timing-function:linear;animation-fill-mode:forwards}
 @keyframes crownFall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.wa-float{display:none;position:fixed;right:14px;bottom:calc(var(--bottom) + 14px);z-index:30;align-items:center;min-height:48px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#1e7a4a,#17603c);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 14px 34px rgba(23,96,60,.35)}
+.wa-float.show{display:inline-flex}
 @media(prefers-reduced-motion:reduce){.crown-fall{display:none}html{scroll-behavior:auto}.bag-bar{transition:none}}
 </style>
 </head>
@@ -155,6 +164,7 @@ footer a{font-weight:700;color:var(--accent)}
     <p class="hero-sub">Luxury 100% human hair wigs · UAE delivery</p>
     <p class="hero-note">Pre-order open · 13x4 HD lace · 180% density · Glueless</p>
     <p class="hero-note">All prices are here — no DM for price, queen 💛</p>
+    <p style="margin-top:14px"><a class="btn btn-wa" href="#order">💬 WhatsApp order</a></p>
   </header>
 
   <!-- Meet Sandra — 3 oval frames right after the welcome, before products -->
@@ -192,7 +202,7 @@ footer a{font-weight:700;color:var(--accent)}
   <section class="panel" id="order" aria-label="How to order and delivery">
     <h2>How to order 👑</h2>
     <ol>
-      <li>Choose your crown. Pick your inches, tap <strong>+</strong> for 2, 3…</li>
+      <li>Choose your crown. Pick your length right on the card, tap <strong>+</strong> for 2, 3…</li>
       <li>Tap <strong>💬 Order</strong> — it goes into your bag below.</li>
       <li>Check your total here on the site. No DM for price, queen.</li>
       <li>Tap <strong>Send my order</strong> and paste it on WhatsApp to confirm.</li>
@@ -275,7 +285,7 @@ footer a{font-weight:700;color:var(--accent)}
   <section class="panel faq" aria-label="Frequently asked questions">
     <h2>FAQ ❓</h2>
     <details><summary>When are the crowns coming?</summary><p>Very soon, queen — pre-orders are open now on this site. Place your order here and Sandra will confirm your crown and update you as soon as it lands.</p></details>
-    <details><summary>Do you have long wigs too?</summary><p>Yes, baby — all types! Bone straight is priced by inches: 12″ AED 499 · 14″ AED 549 · 18″ AED 649 · 22″ AED 799 · 26″ AED 899 · 30″ AED 1,099. Plus body wave, loose wave, deep wave, water wave, loose deep wave, kinky straight, kinky curly, jerry curl and deep curly in 22 inch at AED 799, and short pixie curls from AED 499 — every price is shown on this site, no DM for price, queen.</p></details>
+    <details><summary>Do you have long wigs too?</summary><p>Yes, baby — all types, all lengths! Every texture is priced by inches: 12″ AED 499 · 14″ AED 549 · 18″ AED 649 · 22″ AED 799 · 26″ AED 899 · 30″ AED 1,099 — just tap your length right on the wig's card, no scrolling below, and the price updates there. Short pixie curls are 12″ AED 499 and 14″ AED 549. Every price is shown on this site, no DM for price, queen.</p></details>
     <details><summary>How do I pre-order?</summary><p>Shop right here on this site, queen — pick your crown, see the price and total, then send your finished site order for confirmation. No DM for price, please.</p></details>
     <details><summary>Is it really glueless?</summary><p>Yes. 13x4 HD lace, 180% density, made to wear without glue. Put it on, melt the lace, and go. Want extra hold? Add the care kit.</p></details>
     <details><summary>Is it 100% human hair?</summary><p>Yes, queen — 100% human hair, soft and full with a natural hairline. Quality first, so your crown looks expensive and lasts.</p></details>
@@ -307,6 +317,7 @@ footer a{font-weight:700;color:var(--accent)}
 </main>
 
 <a class="bag-bar" id="bag-bar" href="#order" aria-label="View your bag and order on this site">♛ My bag · <span id="bag-bar-text"></span></a>
+<a class="wa-float" href="#order" aria-label="Order on WhatsApp — go to your bag and send your order">💬 WhatsApp</a>
 
 <script id="shop-data" type="application/json">
 [
@@ -601,6 +612,16 @@ var CATS = ['All'].concat(WIG_CATS).concat(ACC_CATS.map(function(c){return c.sho
 var activeCat = 'All';
 var qty = {};            /* key -> quantity */
 var selLen = {};         /* wig index -> chosen length index */
+/* Length choice on every wig card: all textures use the shop's
+   price-by-inches scale, so customers pick inches right on the card
+   and never scroll below to choose. Pixie curls keep 12/14 inch. */
+var INCH_PRICES = [{inch:12,price:499},{inch:14,price:549},{inch:18,price:649},{inch:22,price:799},{inch:26,price:899},{inch:30,price:1099}];
+products.forEach(function(p){
+  if(p.cat==='Care' || p.lengths) return;
+  p.lengths = INCH_PRICES;
+  p.name = p.name.replace(/\s*22"$/,'');
+  p.specs = String(p.specs||'').replace(/^22 inch · /,'');
+});
 products.forEach(function(p,i){
   if(!p.lengths) return;
   selLen[i] = 0;
@@ -627,7 +648,7 @@ function wigPrice(p,i){ return p.lengths ? p.lengths[selLen[i]].price : priceNum
 function wigName(p,i){ return p.lengths ? p.name+' '+p.lengths[selLen[i]].inch+' inch' : p.name; }
 
 function cardHTML(it){
-  var key = it.kind+it.i, name, price, img, status, desc, extra='', ribbon='', badge='';
+  var key = it.kind+it.i, name, price, img, status, desc, extra='', ribbon='', badge='', lenHTML='';
   if(it.kind==='wig'){
     var p = products[it.i];
     name = wigName(p,it.i); price = wigPrice(p,it.i); img = p.img;
@@ -635,8 +656,11 @@ function cardHTML(it){
     ribbon = '<span class="ribbon">'+esc(p.tag)+'</span>';
     extra = '<p class="desc">'+esc(p.lengths ? p.lengths[selLen[it.i]].inch+' inch · '+p.specs : p.specs)+'</p>';
     if(p.lengths){
-      extra += '<select class="variant" data-variant="'+it.i+'" aria-label="Choose your '+esc(p.name)+' inches">'+
-        p.lengths.map(function(L,k){return '<option value="'+k+'"'+(k===selLen[it.i]?' selected':'')+'>'+L.inch+' inch — '+fmt(L.price)+'</option>';}).join('')+'</select>';
+      lenHTML = '<p class="len-label">Choose your length 👑</p>'+
+        '<div class="len-row" role="group" aria-label="Choose your '+esc(p.name)+' length">'+
+        p.lengths.map(function(L,k){
+          return '<button type="button" class="len-chip" data-length="'+it.i+':'+k+'" aria-pressed="'+(k===selLen[it.i])+'" aria-label="'+L.inch+' inch, '+fmt(L.price)+'">'+L.inch+'\u2033</button>';
+        }).join('')+'</div>';
     }
   } else {
     var a = accessories[it.i];
@@ -652,7 +676,7 @@ function cardHTML(it){
   return '<li class="card">'+
     '<div class="card-photo'+(it.kind==='wig'?(it.cat==='Care'?' care-photo':' wig-photo'):'')+'"><img src="'+esc(img)+'" alt="'+esc(name)+'" loading="lazy">'+ribbon+badge+'</div>'+
     '<div class="card-body">'+
-      '<div class="name-row"><h3>'+esc(name)+'</h3><span class="price">'+fmt(price)+'</span></div>'+
+      '<div class="name-row"><h3>'+esc(name)+'</h3><span class="price">'+fmt(price)+'</span></div>'+lenHTML+
       '<p class="status">'+esc(status)+'</p>'+
       '<p class="desc">'+esc(desc)+'</p>'+extra+
       '<div class="order-row">'+
@@ -688,8 +712,14 @@ function render(){
   bindCards();
 }
 function bindCards(){
-  document.querySelectorAll('[data-variant]').forEach(function(sel){
-    sel.addEventListener('change',function(){ selLen[+sel.dataset.variant]=+sel.value; render(); });
+  document.querySelectorAll('[data-length]').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var parts = chip.dataset.length.split(':');
+      selLen[+parts[0]] = +parts[1];
+      render();
+      var again = document.querySelector('[data-length="'+chip.dataset.length+'"]');
+      if(again) again.focus({preventScroll:true});
+    });
   });
   document.querySelectorAll('[data-minus]').forEach(function(b){
     b.addEventListener('click',function(){ qty[b.dataset.minus]=Math.max(1,q(b.dataset.minus)-1); render(); });
@@ -771,6 +801,13 @@ function renderBag(){
   syncOrder();
 }
 render(); renderSelect(); renderBag();
+/* Floating WhatsApp button joins once she is shopping, past the top pills */
+(function(){
+  var wa = document.querySelector('.wa-float');
+  function toggleWa(){ wa.classList.toggle('show', window.scrollY > 700); }
+  window.addEventListener('scroll', toggleWa, {passive:true});
+  toggleWa();
+})();
 document.getElementById('add-selected').addEventListener('click',function(){
   var o = orderOptions[+select.value]; if(o) addToBag(o.label, o.price, orderQty);
 });
