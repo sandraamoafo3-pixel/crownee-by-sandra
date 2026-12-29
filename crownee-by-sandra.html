@@ -62,6 +62,12 @@ main{max-width:1024px;margin:0 auto;padding:0 16px 64px}
 .card{overflow:hidden;border-radius:var(--radius);background:linear-gradient(180deg,#fffdf7,#fdf6e7);border:1.5px solid var(--border);box-shadow:0 10px 26px rgba(169,122,36,.10);display:flex;flex-direction:column}
 .card-photo{position:relative;aspect-ratio:4/3;background:var(--cream-soft)}
 .card-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+/* Wig pictures are long portraits: tall frame, anchored to the bottom
+   so the full length and the tails of the wig always show */
+.card-photo.wig-photo{aspect-ratio:7/10}
+.card-photo.wig-photo img{object-position:center bottom}
+.card-photo.care-photo{aspect-ratio:7/10}
+.card-photo.care-photo img{object-position:center}
 .ribbon{position:absolute;top:12px;left:12px;background:rgba(58,36,16,.88);color:var(--gold-soft);border-radius:999px;padding:4px 12px;font-size:.75rem;font-weight:700}
 .logo-badge{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid var(--gold-soft)}
 .card-body{padding:20px;display:flex;flex-direction:column;flex:1}
@@ -644,7 +650,7 @@ function cardHTML(it){
   }
   var n = q(key), total = price*n;
   return '<li class="card">'+
-    '<div class="card-photo"><img src="'+esc(img)+'" alt="'+esc(name)+'" loading="lazy">'+ribbon+badge+'</div>'+
+    '<div class="card-photo'+(it.kind==='wig'?(it.cat==='Care'?' care-photo':' wig-photo'):'')+'"><img src="'+esc(img)+'" alt="'+esc(name)+'" loading="lazy">'+ribbon+badge+'</div>'+
     '<div class="card-body">'+
       '<div class="name-row"><h3>'+esc(name)+'</h3><span class="price">'+fmt(price)+'</span></div>'+
       '<p class="status">'+esc(status)+'</p>'+
