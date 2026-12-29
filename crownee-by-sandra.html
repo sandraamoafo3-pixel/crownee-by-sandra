@@ -23,6 +23,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+/* Nothing may push the page wider than the phone screen */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 body{margin:0;background:linear-gradient(180deg,#fdf8ee,#fbf2df);color:var(--text);font-family:"Playfair Display",Georgia,serif;font-size:16px;line-height:1.55;padding-bottom:calc(var(--bottom) + 92px)}
 img{display:block;max-width:100%}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.2}
@@ -41,7 +43,8 @@ main{max-width:1024px;margin:0 auto;padding:0 18px 64px}
 /* Meet Sandra — 3 oval frames right after the welcome */
 .meet{max-width:600px;margin:36px auto 0;text-align:center}
 .meet h2,.panel h2{font-size:1.5rem;font-weight:700;color:var(--accent)}
-.frames{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.frames{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.oval{min-width:0}
 @media(min-width:640px){.frames{gap:12px}}
 .oval{position:relative;aspect-ratio:3/4;padding:.55rem;border-radius:50%/42%;background:rgba(255,253,247,.55);border:7px dotted #fffdf7;outline:2px solid var(--gold);outline-offset:-9px;box-shadow:0 10px 24px rgba(169,122,36,.16),inset 0 0 0 2px rgba(236,217,174,.9)}
 .oval .bow{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:1;font-size:1.2rem;line-height:1}
@@ -58,16 +61,16 @@ main{max-width:1024px;margin:0 auto;padding:0 18px 64px}
 /* Wig crowns keep their big boxes; essentials/lashes/bundles (.compact)
    are SMALL boxes everywhere — half a phone row, a quarter of a desktop
    row — in the mixed Shop-all list and in category views alike */
-.grid{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;grid-auto-flow:dense}
+.grid{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
 .shop-sub{margin:8px auto 0;text-align:center;font-size:.9rem;font-weight:600;color:var(--dim)}
 .texture-cats{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .texture-cat{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--border);background:rgba(255,253,247,.95);font-size:.85rem;font-weight:800;color:var(--text)}
 .texture-cat[aria-pressed="true"]{background:#3a2410;border-color:var(--gold);color:var(--gold-soft)}
 .card{grid-column:span 2}
 .card.compact{grid-column:span 1}
-@media(min-width:640px){.grid{grid-template-columns:repeat(6,1fr);gap:14px}.card{grid-column:span 3}.card.compact{grid-column:span 2}}
-@media(min-width:1024px){.grid{grid-template-columns:repeat(12,1fr);gap:16px}.card{grid-column:span 4}.card.compact{grid-column:span 3}}
-.card{overflow:hidden;border-radius:var(--radius);background:linear-gradient(180deg,#fffdf7,#fdf6e7);border:1.5px solid var(--border);box-shadow:0 6px 18px rgba(169,122,36,.07);display:flex;flex-direction:column}
+@media(min-width:640px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.card{grid-column:span 3}.card.compact{grid-column:span 2}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{grid-column:span 4}.card.compact{grid-column:span 3}}
+.card{min-width:0;overflow:hidden;border-radius:var(--radius);background:linear-gradient(180deg,#fffdf7,#fdf6e7);border:1.5px solid var(--border);box-shadow:0 6px 18px rgba(169,122,36,.07);display:flex;flex-direction:column}
 .card-photo{position:relative;aspect-ratio:4/3;background:var(--cream-soft)}
 /* Main product photo only — never the round logo badge beside it.
    (Unscoped, this stretched the badge into a tall thin strip.) */
@@ -82,9 +85,9 @@ main{max-width:1024px;margin:0 auto;padding:0 18px 64px}
 .ribbon{position:absolute;top:12px;left:12px;background:rgba(58,36,16,.88);color:var(--gold-soft);border-radius:999px;padding:4px 12px;font-size:.75rem;font-weight:700}
 /* Round logo badge: always a small circle in the photo corner */
 .card-photo img.logo-badge{position:absolute;right:10px;bottom:10px;left:auto;top:auto;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid var(--gold-soft);background:#fff}
-.card-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.card-body{padding:20px;display:flex;flex-direction:column;flex:1;min-width:0}
 .name-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.name-row h3{font-size:1rem;font-weight:700;line-height:1.35}
+.name-row h3{font-size:1rem;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:break-word}
 .price{flex-shrink:0;font-size:1.125rem;font-weight:800;color:var(--accent);white-space:nowrap}
 .status{margin:4px 0 0;font-size:.875rem;font-weight:600;color:var(--dim)}
 /* Stock badge on every card: In Stock / Pre-Order Open / Out of Stock */
@@ -204,8 +207,9 @@ footer a{font-weight:700;color:var(--accent)}
 @keyframes cartPulse{40%{transform:scale(1.035)}}
 .cart-overlay{position:fixed;inset:0;z-index:50;background:rgba(58,36,16,.55);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .cart-overlay.open{opacity:1;pointer-events:auto}
-.cart-drawer{position:fixed;z-index:51;top:0;right:0;height:100dvh;width:min(430px,100vw);background:linear-gradient(180deg,#fffdf7,#fdf6e7);box-shadow:-16px 0 40px rgba(58,36,16,.3);transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column}
-.cart-drawer.open{transform:translateX(0)}
+/* Closed drawer is fully hidden so it can never widen the phone page */
+.cart-drawer{position:fixed;z-index:51;top:0;right:0;height:100dvh;width:min(430px,100%);background:linear-gradient(180deg,#fffdf7,#fdf6e7);box-shadow:-16px 0 40px rgba(58,36,16,.3);transform:translateX(105%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s;display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0);visibility:visible;transition:transform .3s ease}
 .cart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1.5px solid var(--border)}
 .cart-head h2{font-size:1.375rem;font-weight:800;color:var(--accent)}
 .cart-head p{margin:2px 0 0;font-size:.85rem;font-weight:600;color:var(--dim)}
@@ -231,7 +235,7 @@ footer a{font-weight:700;color:var(--accent)}
 .summary .row.total{margin-top:8px;padding-top:10px;border-top:1.5px solid var(--border);font-size:1.1rem;font-weight:800}
 .summary .row.total b{color:var(--accent);font-size:1.25rem}
 .free{color:#17603c;font-weight:800}
-.fulfil-row{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fulfil-row{margin-top:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .fulfil-btn{min-height:52px;border-radius:16px;border:1.5px solid var(--border);background:#fff;padding:8px 6px;font-weight:800;font-size:.9rem;color:var(--text);line-height:1.3}
 .fulfil-btn small{display:block;font-weight:600;color:var(--dim);font-size:.78rem}
 .fulfil-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent-soft),var(--accent));border-color:transparent;color:#fff}
@@ -252,6 +256,54 @@ footer a{font-weight:700;color:var(--accent)}
 .crown-fall{position:fixed;top:-64px;z-index:60;pointer-events:none;line-height:1;opacity:0;animation-name:crownFall;animation-timing-function:ease-in;animation-fill-mode:forwards;will-change:transform,opacity}
 .crown-fall img{width:100%;height:auto;filter:drop-shadow(0 3px 6px rgba(169,122,36,.35))}
 @keyframes crownFall{0%{transform:translateY(0) rotate(-14deg);opacity:0}8%{opacity:1}50%{transform:translateY(56vh) rotate(14deg);opacity:1}85%{opacity:1}100%{transform:translateY(112vh) rotate(-10deg);opacity:0}}
+/* ===== Phone arrangement: everything in neat, even rows that fit
+   the screen — no frame, button or card pushed off the edge ===== */
+@media(max-width:639px){
+  main{padding:0 14px 56px}
+  .hero{padding-top:12px}
+  .hero-logo{max-width:min(80vw,300px);border-radius:24px}
+  .welcome{margin-top:16px;font-size:1.55rem}
+  .hero-sub{font-size:.95rem;padding:0 4px}
+  .hero-chips{gap:6px;margin-top:12px}
+  .hero-chips span{padding:6px 10px;font-size:.8rem}
+  /* Shop crowns + My Cart: one even row, same size side by side */
+  .hero-actions{flex-wrap:nowrap;gap:8px;margin-top:14px}
+  .hero-actions .btn{flex:1 1 0;min-width:0;min-height:50px;padding:0 6px;font-size:.95rem;white-space:nowrap}
+  /* Meet Sandra: all 3 oval frames in one row, fully on screen */
+  .meet{margin-top:28px}
+  .meet h2,.panel h2{font-size:1.35rem}
+  .frames{gap:10px;margin-top:18px}
+  .oval{padding:.35rem;border-width:5px;outline-offset:-7px}
+  .oval .bow{top:-13px;font-size:1.05rem}
+  .oval-inner{padding:10px 4px;gap:2px}
+  .oval-inner .ic{font-size:1.15rem}
+  .oval-inner b{font-size:.72rem}
+  /* Category buttons: tidy 2-by-2, every button the same width */
+  .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:32px;scroll-margin-top:14px}
+  .cat{width:100%;min-height:50px;padding:8px 6px;font-size:.95rem}
+  .texture-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .texture-cat{width:100%;min-height:44px;padding:6px 4px;font-size:.82rem;line-height:1.25}
+  .sec-title{margin-top:28px;font-size:1.35rem}
+  .shop-sub{font-size:.85rem;padding:0 6px}
+  .grid{gap:12px;margin-top:18px}
+  .card-body{padding:16px}
+  /* Small boxes: name, then price under it — nothing squeezed sideways */
+  .card.compact .name-row{flex-direction:column;gap:2px}
+  .card.compact .order-row{justify-content:center}
+  .card.compact .order-btn{flex:1 1 100%}
+  .card.compact .total-line{text-align:center}
+  .len-chip{min-height:44px}
+  .panel{margin-top:32px;padding:20px 18px}
+  .panel.first{margin-top:48px}
+  .help .btn{flex:1 1 100%}
+  /* Bottom cart bar fits the phone, text never cut off */
+  .cart-bar{left:10px;right:10px;padding-left:14px}
+  .cart-bar .cb-title{font-size:.95rem}
+  .cart-bar .cb-sub{font-size:.76rem}
+  .cart-bar .cb-checkout{padding:0 16px;font-size:.95rem}
+  .ci-row{flex-wrap:wrap}
+  .cart-steps{font-size:.72rem;gap:4px;padding:10px 8px}
+}
 @media(prefers-reduced-motion:reduce){.crown-fall{display:none}html{scroll-behavior:auto}.cart-drawer,.cart-overlay{transition:none}.cart-bar.pulse{animation:none}}
 </style>
 </head>
@@ -264,7 +316,7 @@ footer a{font-weight:700;color:var(--accent)}
     <p class="hero-sub">Luxury 100% human hair wigs · 13x4 HD lace · Glueless</p>
     <p class="hero-chips"><span>👑 Pre-order open</span><span>🎁 Free gifts in every wig</span><span>💳 BOTIM or card</span></p>
     <p class="hero-note" style="margin-top:12px">All prices are here — no DM for price, queen 💛</p>
-    <p class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#cats">🛍️ Shop crowns</a><button type="button" class="btn btn-wa" data-open-cart>🛒 My Cart (<span id="hero-cart-count">0</span>)</button></p>
+    <p class="btn-row hero-actions" style="justify-content:center"><a class="btn btn-gold" href="#cats">🛍️ Shop crowns</a><button type="button" class="btn btn-wa" data-open-cart>🛒 My Cart (<span id="hero-cart-count">0</span>)</button></p>
   </header>
 
   <!-- Meet Sandra — 3 oval frames right after the welcome, before products -->
@@ -375,7 +427,7 @@ footer a{font-weight:700;color:var(--accent)}
 </main>
 
 <button type="button" class="cart-bar" id="cart-bar" data-open-cart aria-label="Open your shopping cart and checkout">
-  <span class="cb-left"><span class="cb-title">🛒 My Cart</span><span class="cb-sub" id="bag-bar-text">Cart is empty — add a crown, queen</span></span>
+  <span class="cb-left"><span class="cb-title">🛒 My Cart</span><span class="cb-sub" id="bag-bar-text">Add a crown, queen 👑</span></span>
   <span class="cb-checkout">Checkout →</span>
 </button>
 
@@ -972,8 +1024,8 @@ function renderBag(){
   document.getElementById('cart-count-label').textContent = count+' item'+(count===1?'':'s')+(basket.length?' · '+fmt(bagSubtotal()):'');
   document.getElementById('hero-cart-count').textContent = count;
   document.getElementById('bag-bar-text').textContent = basket.length
-    ? count+' item'+(count===1?'':'s')+' · '+fmt(bagSubtotal())+' — tap to checkout'
-    : 'Cart is empty — add a crown, queen';
+    ? count+' item'+(count===1?'':'s')+' · '+fmt(bagSubtotal())
+    : 'Add a crown, queen 👑';
   document.getElementById('panel-cart-text').textContent = basket.length
     ? count+' item'+(count===1?'':'s')+' in your cart · '+fmt(bagSubtotal())+' — tap above to checkout 👑'
     : 'Your cart is empty, queen — add a crown above 👑';
@@ -1111,7 +1163,7 @@ document.getElementById('send-review').addEventListener('click',function(){
       s.textContent = '💛';
       s.style.fontSize = (18+Math.random()*16)+'px';
     }
-    s.style.left = (2+Math.random()*88)+'vw';
+    s.style.left = (2+Math.random()*82)+'vw';
     s.style.animationDuration = (3+Math.random()*3)+'s';
     s.style.animationDelay = (Math.random()*1.2)+'s';
     document.body.appendChild(s);
