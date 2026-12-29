@@ -234,6 +234,7 @@ footer a{font-weight:700;color:var(--accent)}
 .details-box h3{margin-top:12px;font-size:1.05rem;font-weight:800;color:var(--accent)}
 .details-box label{margin-top:12px}
 .details-box .req{color:#9b2226}
+.pay-note{margin:8px 0 0;font-size:.85rem;font-weight:700;color:var(--dim);line-height:1.45}
 .field.err{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.18)}
 .cart-foot{padding:14px 18px calc(var(--bottom) + 16px);border-top:1.5px solid var(--border);background:#fffdf7}
 .checkout-btn{width:100%;min-height:58px;border:0;border-radius:999px;background:linear-gradient(135deg,#22a05a,#17603c);color:#fff;font-weight:800;font-size:1.125rem;box-shadow:0 10px 24px rgba(23,96,60,.32)}
@@ -254,6 +255,7 @@ footer a{font-weight:700;color:var(--accent)}
     <p class="hero-note">All prices are here — no DM for price, queen 💛</p>
     <p class="hero-note">✨ New lower prices on essentials &amp; wig care, queen 💛</p>
     <p class="hero-note">🎁 FREE gifts with every wig — bigger length, bigger gifts 👑</p>
+    <p class="hero-note">💳 Pay by BOTIM or card payment, queen</p>
     <p class="stock-legend">🟢 In Stock &nbsp;·&nbsp; 👑 Pre-Order Open &nbsp;·&nbsp; 🔴 Out of Stock</p>
     <p class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#cats">🛍️ Shop crowns</a><button type="button" class="btn btn-wa" data-open-cart>🛒 My Cart (<span id="hero-cart-count">0</span>)</button></p>
   </header>
@@ -307,16 +309,17 @@ footer a{font-weight:700;color:var(--accent)}
     <ol>
       <li>Choose your crown — check its badge: <strong>🟢 In Stock</strong> ready now, <strong>👑 Pre-Order Open</strong> coming soon (order now, queen), <strong>🔴 Out of Stock</strong> cannot order yet. Pick your length right on the card, tap <strong>+</strong> for 2, 3…</li>
       <li>Tap <strong>🛒 Add to Cart</strong> — your cart opens right away.</li>
-      <li>Check your items &amp; total in the cart, choose <strong>Pickup</strong> or <strong>Delivery</strong>, and fill in <strong>👑 Your details</strong> — full name &amp; mobile number (plus your delivery address if you choose delivery).</li>
+      <li>Check your items &amp; total in the cart, choose <strong>Pickup</strong> or <strong>Delivery</strong>, choose <strong>BOTIM</strong> or <strong>Card payment</strong>, and fill in <strong>👑 Your details</strong> — full name &amp; mobile number (plus your delivery address if you choose delivery).</li>
       <li>Tap the big green <strong>✅ Checkout on WhatsApp</strong> button at the bottom of your cart, then paste your order on WhatsApp to confirm.</li>
     </ol>
     <button type="button" class="btn btn-wa wide" data-open-cart style="min-height:56px;font-size:1.05rem">🛒 View my cart &amp; checkout</button>
     <p class="note" id="panel-cart-text">Your cart is empty, queen — add a crown above 👑</p>
-    <h3>Payment 🏦</h3>
+    <h3>Payment 💳</h3>
     <ul>
-      <li>Your total is shown here on the site, queen.</li>
-      <li>Payment details are shared privately once your order is confirmed.</li>
-      <li>Prices in <strong>AED</strong> only.</li>
+      <li>Choose in your cart, queen: <strong>📱 BOTIM</strong> or <strong>💳 Card payment</strong>.</li>
+      <li>Your total is shown here on the site, in <strong>AED</strong> only.</li>
+      <li>After you checkout on WhatsApp and Sandra confirms your order, she sends your BOTIM details or your secure card payment link privately.</li>
+      <li>Never type your card number on this site or in chat, queen — card payment is only through the secure link Sandra sends you.</li>
     </ul>
     <h3>Delivery 🚚</h3>
     <ul>
@@ -351,7 +354,7 @@ footer a{font-weight:700;color:var(--accent)}
     <details><summary>Is it 100% human hair?</summary><p>Yes, queen — 100% human hair, soft and full with a natural hairline. Quality first, so your crown looks expensive and lasts.</p></details>
     <details><summary>Is pickup allowed?</summary><p>Yes, queen — pickup is allowed in Al Nahda, Sharjah. Choose pickup when you order on this site and Sandra will confirm the pickup time with you.</p></details>
     <details><summary>Where do you deliver?</summary><p>We deliver nationwide across the UAE for AED 30 — shown in your total when you order on this site. Or pick up free in Al Nahda, Sharjah.</p></details>
-    <details><summary>How do I pay?</summary><p>Your total is shown here on the site. Payment details are shared privately once your site order is confirmed.</p></details>
+    <details><summary>How do I pay?</summary><p>Choose <strong>📱 BOTIM</strong> or <strong>💳 Card payment</strong> in your cart, queen. Your total is shown here on the site. After checkout on WhatsApp and Sandra confirms your order, she sends your BOTIM details or your secure card payment link privately. Never type your card number on this site or in chat.</p></details>
     <details><summary>What free gifts come with my wig?</summary><p>Every one wig comes with free gifts, queen 🎁 12″–14″: edge brush + customized cap. 16″–18″: customized cap, satin bonnet + edge brush. 20″–30″: crochet scrunchies from Pearl &amp; Yarn by Sandra, satin bonnet, cap, edge brush + melting band. Your gifts show on the wig card when you choose your length, and in your cart at checkout.</p></details>
     <details><summary>Can I buy accessories and bundles too?</summary><p>Yes, queen! Brushes &amp; combs, wig hair care, installation essentials, storage &amp; protection, styling tools and CROWNEÉ branded accessories — each priced here on the site. Buy them one by one, or save with the Complete Wig Care Kit, Wig Installation Kit or Luxury Wig Maintenance Kit bundle.</p></details>
     <details><summary>Are the accessory photos real?</summary><p>Every essential shows a real style photo, not a drawing — a representative photo of that piece's style, queen. As Sandra's own CROWNEÉ stock lands, her own photos of the actual pieces replace these on this same site.</p></details>
@@ -403,6 +406,13 @@ footer a{font-weight:700;color:var(--accent)}
         <button type="button" class="fulfil-btn" data-fulfil="Pickup — Al Nahda, Sharjah" aria-pressed="true">🏪 Pickup<small>Al Nahda, Sharjah · Free</small></button>
         <button type="button" class="fulfil-btn" data-fulfil="Delivery — nationwide UAE" aria-pressed="false">🚚 Delivery<small>Nationwide UAE · AED 30</small></button>
       </div>
+      <label>How will you pay?</label>
+      <input type="hidden" id="f-pay" value="BOTIM">
+      <div class="fulfil-row" role="group" aria-label="Payment method">
+        <button type="button" class="fulfil-btn" data-pay="BOTIM" aria-pressed="true">📱 BOTIM<small>Details sent privately</small></button>
+        <button type="button" class="fulfil-btn" data-pay="Card payment" aria-pressed="false">💳 Card payment<small>Secure link sent privately</small></button>
+      </div>
+      <p class="pay-note" id="pay-note">📱 BOTIM selected — Sandra will send the BOTIM payment details privately on WhatsApp after she confirms your order.</p>
       <div class="details-box">
         <h3>👑 Your details</h3>
         <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
@@ -420,7 +430,7 @@ footer a{font-weight:700;color:var(--accent)}
   </div>
   <div class="cart-foot">
     <button type="button" class="checkout-btn" id="copy-dm">✅ Checkout on WhatsApp</button>
-    <p class="checkout-note">Tap checkout → your order copies → paste it on WhatsApp to confirm 💬<br>Payment details are shared privately after confirmation.</p>
+    <p class="checkout-note">Tap checkout → your order copies → paste it on WhatsApp to confirm 💬<br>Choose BOTIM or card above — payment details / secure card link are sent privately after confirmation.</p>
     <p class="note" id="copied" role="status"></p>
     <button type="button" class="continue-btn" id="continue-shopping">← Continue shopping</button>
   </div>
@@ -962,6 +972,16 @@ document.querySelectorAll('[data-fulfil]').forEach(function(b){
     syncOrder();
   });
 });
+/* Payment choice: BOTIM or card — details/link sent privately after confirmation */
+document.querySelectorAll('[data-pay]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.getElementById('f-pay').value = b.dataset.pay;
+    document.querySelectorAll('[data-pay]').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+    document.getElementById('pay-note').textContent = b.dataset.pay === 'Card payment'
+      ? '💳 Card payment selected — Sandra will send you a secure card payment link privately on WhatsApp after she confirms your order. Never type your card number here or in chat, queen.'
+      : '📱 BOTIM selected — Sandra will send the BOTIM payment details privately on WhatsApp after she confirms your order.';
+  });
+});
 /* Clear the red highlight as soon as the queen starts typing her details */
 ['f-name','f-mobile','f-address','f-city'].forEach(function(id){
   document.getElementById(id).addEventListener('input',function(){ this.classList.remove('err'); });
@@ -1009,6 +1029,10 @@ document.getElementById('copy-dm').addEventListener('click',function(){
     '\nFull name: ' + name +
     '\nMobile: ' + mobile +
     (delivery ? '\nDelivery address: ' + address + '\nCity: ' + city : '') +
+    '\nPayment: ' + document.getElementById('f-pay').value +
+    (document.getElementById('f-pay').value === 'Card payment'
+      ? ' — please send me the secure card payment link.'
+      : ' — please send me the BOTIM payment details.') +
     '\nI shopped on the site — please confirm my pre-order. Thank you!';
   copyText(msg, function(failed){
     document.getElementById('copied').textContent = failed ? failed :
