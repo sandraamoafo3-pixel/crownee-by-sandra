@@ -205,6 +205,13 @@ footer a{font-weight:700;color:var(--accent)}
 .fulfil-btn small{display:block;font-weight:600;color:var(--dim);font-size:.78rem}
 .fulfil-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent-soft),var(--accent));border-color:transparent;color:#fff}
 .fulfil-btn[aria-pressed="true"] small{color:#fff;opacity:.92}
+/* Customer details at checkout: full name + mobile always,
+   delivery address only when delivery is chosen */
+.details-box{margin-top:16px;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:6px 16px 16px}
+.details-box h3{margin-top:12px;font-size:1.05rem;font-weight:800;color:var(--accent)}
+.details-box label{margin-top:12px}
+.details-box .req{color:#9b2226}
+.field.err{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.18)}
 .cart-foot{padding:14px 18px calc(var(--bottom) + 16px);border-top:1.5px solid var(--border);background:#fffdf7}
 .checkout-btn{width:100%;min-height:58px;border:0;border-radius:999px;background:linear-gradient(135deg,#22a05a,#17603c);color:#fff;font-weight:800;font-size:1.125rem;box-shadow:0 10px 24px rgba(23,96,60,.32)}
 .checkout-note{margin:8px 0 0;text-align:center;font-size:.85rem;font-weight:600;color:var(--dim)}
@@ -265,7 +272,7 @@ footer a{font-weight:700;color:var(--accent)}
     <ol>
       <li>Choose your crown — check its badge: <strong>🟢 In Stock</strong> ready now, <strong>👑 Pre-Order Open</strong> coming soon (order now, queen), <strong>🔴 Out of Stock</strong> cannot order yet. Pick your length right on the card, tap <strong>+</strong> for 2, 3…</li>
       <li>Tap <strong>🛒 Add to Cart</strong> — your cart opens right away.</li>
-      <li>Check your items &amp; total in the cart.</li>
+      <li>Check your items &amp; total in the cart, choose <strong>Pickup</strong> or <strong>Delivery</strong>, and fill in <strong>👑 Your details</strong> — full name &amp; mobile number (plus your delivery address if you choose delivery).</li>
       <li>Tap the big green <strong>✅ Checkout on WhatsApp</strong> button at the bottom of your cart, then paste your order on WhatsApp to confirm.</li>
     </ol>
     <button type="button" class="btn btn-wa wide" data-open-cart style="min-height:56px;font-size:1.05rem">🛒 View my cart &amp; checkout</button>
@@ -365,7 +372,7 @@ footer a{font-weight:700;color:var(--accent)}
     <div><h2>🛒 Your Cart</h2><p id="cart-count-label">0 items</p></div>
     <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">×</button>
   </div>
-  <div class="cart-steps"><span><b>1</b> Add to cart</span><span>→</span><span><b>2</b> Check total</span><span>→</span><span><b>3</b> Checkout below ✅</span></div>
+  <div class="cart-steps"><span><b>1</b> Add to cart</span><span>→</span><span><b>2</b> Your details</span><span>→</span><span><b>3</b> Checkout below ✅</span></div>
   <div class="cart-body">
     <div id="bag-items"></div>
     <div id="checkout-box" hidden>
@@ -380,11 +387,18 @@ footer a{font-weight:700;color:var(--accent)}
         <button type="button" class="fulfil-btn" data-fulfil="Pickup — Al Nahda, Sharjah" aria-pressed="true">🏪 Pickup<small>Al Nahda, Sharjah · Free</small></button>
         <button type="button" class="fulfil-btn" data-fulfil="Delivery — nationwide UAE" aria-pressed="false">🚚 Delivery<small>Nationwide UAE · AED 30</small></button>
       </div>
-      <label for="f-name">Your name</label>
-      <input class="field" id="f-name" autocomplete="name" placeholder="e.g. Amina">
-      <div id="city-wrap" hidden>
-        <label for="f-city">Delivery city / emirate</label>
-        <input class="field" id="f-city" placeholder="e.g. Dubai, Abu Dhabi, Sharjah…">
+      <div class="details-box">
+        <h3>👑 Your details</h3>
+        <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+        <input class="field" id="f-name" autocomplete="name" placeholder="e.g. Amina Mohammed">
+        <label for="f-mobile">Mobile number <span class="req" aria-hidden="true">*</span></label>
+        <input class="field" id="f-mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 050 123 4567">
+        <div id="address-wrap" hidden>
+          <label for="f-address">Delivery address <span class="req" aria-hidden="true">*</span></label>
+          <textarea class="field" id="f-address" rows="3" autocomplete="street-address" placeholder="Building / villa, street, area…"></textarea>
+          <label for="f-city">Delivery city / emirate <span class="req" aria-hidden="true">*</span></label>
+          <input class="field" id="f-city" autocomplete="address-level2" placeholder="e.g. Dubai, Abu Dhabi, Sharjah…">
+        </div>
       </div>
     </div>
   </div>
@@ -880,7 +894,7 @@ function syncOrder(){
   document.getElementById('sum-subtotal').textContent = fmt(bagSubtotal());
   document.getElementById('sum-delivery').innerHTML = delivery ? fmt(30) : '<span class="free">Free pickup</span>';
   document.getElementById('total').textContent = fmt(bagSubtotal()+fee);
-  document.getElementById('city-wrap').hidden = !delivery;
+  document.getElementById('address-wrap').hidden = !delivery;
 }
 function renderBag(){
   var box = document.getElementById('bag-items');
@@ -941,6 +955,10 @@ document.querySelectorAll('[data-fulfil]').forEach(function(b){
     syncOrder();
   });
 });
+/* Clear the red highlight as soon as the queen starts typing her details */
+['f-name','f-mobile','f-address','f-city'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(){ this.classList.remove('err'); });
+});
 document.getElementById('copy-spec').addEventListener('click',function(){
   copyText(SUPPLIER_SPEC, function(failed){
     document.getElementById('spec-copied').textContent = failed ? failed : 'Copied, queen! Paste the specification to your supplier with the logo 👑';
@@ -951,14 +969,44 @@ document.getElementById('copy-dm').addEventListener('click',function(){
     document.getElementById('copied').textContent = 'Your cart is empty, queen — tap Continue shopping and add a crown first 👑';
     return;
   }
-  var name = document.getElementById('f-name').value.trim();
-  var city = document.getElementById('f-city').value.trim();
+  var delivery = /Delivery/.test(document.getElementById('f-fulfil').value);
+  var nameEl = document.getElementById('f-name');
+  var mobileEl = document.getElementById('f-mobile');
+  var addressEl = document.getElementById('f-address');
+  var cityEl = document.getElementById('f-city');
+  var name = nameEl.value.trim();
+  var mobile = mobileEl.value.trim();
+  var address = addressEl.value.trim();
+  var city = cityEl.value.trim();
+  /* Customer details are required: full name + mobile always,
+     delivery address + city only when delivery is chosen */
+  var missing = [];
+  [[nameEl,name,'your full name'],[mobileEl,mobile,'your mobile number']].forEach(function(f){
+    f[0].classList.toggle('err', !f[1]);
+    if(!f[1]) missing.push(f);
+  });
+  if(delivery){
+    [[addressEl,address,'your delivery address'],[cityEl,city,'your delivery city']].forEach(function(f){
+      f[0].classList.toggle('err', !f[1]);
+      if(!f[1]) missing.push(f);
+    });
+  } else {
+    addressEl.classList.remove('err'); cityEl.classList.remove('err');
+  }
+  if(missing.length){
+    document.getElementById('copied').textContent =
+      'Almost there, queen 👑 Please add ' + missing.map(function(f){ return f[2]; }).join(', ') + ' above, then tap checkout again.';
+    missing[0][0].scrollIntoView({block:'center', behavior:'smooth'});
+    missing[0][0].focus({preventScroll:true});
+    return;
+  }
   var lines = basket.map(function(b){ return '• ' + b.label + ' x' + b.qty + ' — ' + fmt(b.price*b.qty); }).join('\n');
   var msg = 'Hello CROWNEÉ BY SANDRA 👑\nI want to pre-order:\n' + lines +
     '\nTotal: ' + document.getElementById('total').textContent +
     '\n' + document.getElementById('f-fulfil').value +
-    (name ? '\nName: ' + name : '') +
-    (city ? '\nDelivery to: ' + city : '') +
+    '\nFull name: ' + name +
+    '\nMobile: ' + mobile +
+    (delivery ? '\nDelivery address: ' + address + '\nCity: ' + city : '') +
     '\nI shopped on the site — please confirm my pre-order. Thank you!';
   copyText(msg, function(failed){
     document.getElementById('copied').textContent = failed ? failed :
