@@ -509,6 +509,97 @@ textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outli
 .spec-actions{display:flex;gap:11px;flex-wrap:wrap;justify-content:center;margin-top:16px}
 .spec-copied{text-align:center;color:#f5d98f;font-weight:800;min-height:1.5em;margin:10px 0 0;font-size:.9rem}
 .acc-tile img.logo-print{width:66px;height:66px;object-fit:cover;border-radius:15px;border:1.5px solid #c99a3f;box-shadow:0 8px 18px rgba(60,38,8,.25)}
+
+/* ===== Calm & uncluttered: ONE colour family everywhere =====
+   Cream background, black text/buttons, one champagne gold accent.
+   No green, no gold gradients, no dark colour blocks, no shadows. */
+:root{
+  --ink:#1a1208; --espresso:#1a1208; --gold:#8a5f14; --gold-2:#c9a86a; --gold-3:#e8d9ba;
+  --cream:#fffaf1; --cream-2:#f7eeda; --card:#ffffff; --line:#e3d3b4; --muted:#5c4a33;
+}
+body{background:var(--cream);color:var(--ink)}
+nav{background:rgba(255,250,241,.96);border-bottom:1px solid var(--line)}
+section{padding:64px 0}
+.sec-head{margin-bottom:36px}
+.eyebrow{color:var(--gold);letter-spacing:.24em}
+.hero{background:var(--cream);padding:36px 20px 56px}
+.hero-logo{width:min(440px,92vw);border-radius:20px;border:1px solid var(--line);box-shadow:none}
+.hero h1{margin:28px 0 8px}
+.hero h1 em,.sec-head h2 em,.care h2 em,.ladder h3 em,
+.acc .sec-head h2 em,.brand-strip h3 em,.acc-group-head h3 em,.contact h2 em{color:var(--gold)}
+.hero p{margin-bottom:12px;color:var(--muted)}
+.coming{background:transparent;color:var(--gold);padding:0;margin-top:20px;letter-spacing:.24em}
+.price-note{background:transparent;border:0;color:var(--ink);padding:0;margin:0 auto 24px;font-size:.94rem}
+.hero-cta{gap:10px}
+.hero-facts{max-width:780px;margin:36px auto 0;padding-top:22px;border-top:1px solid var(--line);gap:12px 30px;color:var(--ink)}
+.hero-facts b{color:var(--gold)}
+.btn,.btn.gold,.btn.whatsapp,.card .btn.wa-card,.navlinks a.nav-wa{
+  background:var(--ink);border:1px solid var(--ink);color:var(--cream);
+  box-shadow:none;letter-spacing:.12em}
+.btn.ghost,.btn.tiktok{background:#ffffff;border:1px solid var(--ink);color:var(--ink);box-shadow:none}
+.wa-float{background:var(--ink);color:var(--cream);border:1px solid var(--ink);box-shadow:0 8px 22px rgba(26,18,8,.22)}
+.wa-float::after{display:none}
+.bag-bar{background:var(--ink);color:var(--cream);border:1px solid var(--ink);box-shadow:0 8px 22px rgba(26,18,8,.22)}
+.acc,.why,.order,#faq{background:#ffffff;color:var(--ink);border-top:1px solid #f0e4cb}
+.meet,.reviews,.contact{background:var(--cream);color:var(--ink)}
+.why .sec-head h2,.contact h2,.why-item h3,.contact-item h3,
+.acc .sec-head h2,.brand-strip h3,.acc-group-head h3{color:var(--ink)}
+.why .sec-head p,.why-item p,.contact p,.contact-item p,
+.acc .sec-head p,.acc-note,.brand-strip>p,.acc-group-head span{color:var(--muted)}
+.why .eyebrow,.contact .eyebrow,.acc .eyebrow{color:var(--gold)}
+.why-item,.contact-item{background:#ffffff;border:1px solid var(--line)}
+.contact-item{background:var(--cream)}
+.why-item .ic,.contact-item .ic{color:var(--gold)}
+.contact-item a{color:var(--gold)!important}
+.contact .logo-big{border:1px solid var(--line)}
+.cards{gap:28px}
+.card,.step,.builder,.ladder,.review-box,.spec-card,.acc-card,.acc-card.bundle{
+  background:#ffffff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.card-body{padding:24px 22px 24px;gap:9px}
+.acc-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.acc-grid{grid-template-columns:1fr 1fr}}
+.acc-group{margin-top:44px}
+.acc-group-head{margin-bottom:18px}
+.spec-grid{gap:20px}
+.brand-strip{background:var(--cream);border:1px solid var(--line);padding:28px 22px 22px;margin-bottom:36px}
+.spec-stage,.acc-tile,.acc-card.bundle .acc-tile,.mock-tile{background:var(--cream-2);color:var(--gold)}
+.spec-stage::after,.acc-tile::after,.mock-tile::before{display:none}
+.spec-rules{background:var(--cream);border:1px solid var(--line);color:var(--muted)}
+.spec-rules h4,.spec-rules b{color:var(--ink)}
+.spec-rules li::before{color:var(--gold)}
+.swatch{background:#ffffff;border:1px solid var(--line);color:var(--ink)}
+.acc-body h4,.acc-card.bundle .acc-body h4{color:var(--ink)}
+.acc-body p,.acc-includes,.acc-card.bundle p,.acc-card.bundle .acc-includes{color:var(--muted)}
+.acc-includes,.acc-card.bundle .acc-includes{border-color:var(--line)}
+.acc-brand{background:var(--cream);border:1px solid var(--line);color:var(--muted)}
+.acc-price,.acc-card.bundle .acc-price,.price,.total b,.bag-item .bi-price,.ladder-row b{color:var(--gold)}
+.acc-price small,.acc-card.bundle .acc-price small{color:var(--muted)}
+.tag{background:var(--ink);color:var(--cream)}
+.acc-ribbon{background:#ffffff;color:var(--ink);border:1px solid var(--line)}
+.mock span{color:var(--ink)} .mock span small{color:var(--muted)}
+.cat,.acc-cat,.inch-btn{background:#ffffff;border:1px solid var(--line);color:var(--ink)}
+.cat[aria-pressed="true"],.acc-cat[aria-pressed="true"],.inch-btn[aria-pressed="true"]{
+  background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.cats,.acc-cats{gap:8px;margin-bottom:32px}
+.ladder-row span{background:var(--cream);border:1px solid var(--line);color:var(--ink)}
+.stepper{border:1px solid var(--line);background:var(--cream)}
+.stepper button{color:var(--gold)}
+.step .n{background:var(--ink);color:var(--cream)}
+.frame-arch{background:var(--cream-2);box-shadow:none;padding:8px}
+.frame-inner{background:#ffffff;border:1px solid var(--line)}
+.care img{box-shadow:none;border-radius:20px}
+.bag-box{background:var(--cream);border:1px solid var(--line)}
+select,input,textarea{background:#ffffff;border:1px solid var(--line);color:var(--ink)}
+.copied{color:var(--gold)}
+.stars{color:var(--gold)}
+footer{background:var(--ink);color:#e8d9ba}
+@media(max-width:640px){
+  section{padding:48px 0}
+  .hero-cta{flex-direction:column;align-items:center}
+  .hero-cta .btn{width:min(340px,100%)}
+  .price-note{font-size:.9rem}
+  .acc-grid{gap:14px}
+}
 </style>
 </head>
 <body>
@@ -528,25 +619,22 @@ textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outli
   <p>Luxury 100% human hair wigs — bobs and long crowns, all types, baby. HD lace, glueless, ready to slay.</p>
   <div class="price-note">👑 All prices are here — no DM for price, queen. Please shop on this site.</div>
   <div class="hero-cta">
-    <a class="btn gold" href="#shop">Shop the crowns</a>
-    <a class="btn whatsapp" href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg> Order on this site</a>
-    <a class="btn tiktok" href="https://www.tiktok.com/@crowneebysandra" target="_blank" rel="noopener">TikTok @crowneebysandra</a>
+    <a class="btn" href="#shop">Shop the crowns</a>
+    <a class="btn ghost" href="https://www.tiktok.com/@crowneebysandra" target="_blank" rel="noopener">TikTok @crowneebysandra</a>
   </div>
   <div class="hero-facts">
-    <span><b>13x4</b> HD Lace</span><span><b>180%</b> Density</span><span><b>Straight</b> 12″–30″</span><span><b>Glueless</b> Fit</span><span><b>Wig Care</b> &amp; Accessories</span><span><b>Pickup</b> Al Nahda, Sharjah</span><span><b>Nationwide</b> Delivery</span>
+    <span><b>13x4</b> HD Lace</span><span><b>180%</b> Density</span><span><b>Glueless</b> Fit</span><span><b>Pickup</b> Al Nahda, Sharjah</span><span><b>Nationwide</b> Delivery</span>
   </div>
-  <div class="hero-social"><a href="https://www.tiktok.com/@crowneebysandra" target="_blank" rel="noopener">♪ TikTok&nbsp; @crowneebysandra</a><a href="#order">Pickup available in Al Nahda, Sharjah</a></div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
 <section id="shop"><div class="wrap">
   <div class="sec-head">
     <div class="eyebrow">The Collection</div>
     <h2>Choose your <em>crown</em></h2>
-    <p>Bobs, long crowns, every texture — quality first, always. Straight wig price is based on the inches you choose, queen. Every price is shown here — shop on this site, no DM for price.</p>
+    <p>Bobs and long crowns, every texture. Straight wig price is based on the inches you choose, queen.</p>
   </div>
-  <p class="shop-note">Every crown beautifully styled, straight front on our full glam dummy bust — one solid skin colour like our logo queen, original dummy face, no copied model — so you see the hair texture clear and true. Prices are clear on every crown — pick yours and pre-order right here on the site, queen.</p>
+  <p class="shop-note">Every crown styled straight-front on our full glam dummy — one solid skin colour like our logo queen, so you see the hair texture clear and true.</p>
   <div class="ladder" aria-label="Straight wig prices by inches">
     <h3>Bone Straight Wig — <em>price by inches</em> 👑</h3>
     <p>Choose your inches on the straight wig below and the price updates right here on the site.</p>
@@ -566,7 +654,6 @@ textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outli
     <h2>Everything your crown <em>deserves</em></h2>
     <p>Brushes, care, installation, storage, styling tools and CROWNEÉ branded pieces — buy each one on its own, or save with a bundle, queen.</p>
   </div>
-  <p class="acc-note">👑 Every price is here on the site — no DM for price. Add to your bag and order right here.</p>
   <div class="brand-strip" id="custom-designs">
     <h3>Customised with our <em>exact logo</em> ♛</h3>
     <p>Every customised piece is designed with the real CROWNEÉ BY SANDRA logo — placement and colours specified on each design below, exactly as it will be made.</p>
@@ -855,8 +942,7 @@ function renderCards(){
       '<button type="button" data-minus="'+i+'" aria-label="Decrease quantity">−</button>'+
       '<output>'+qty[i]+'</output>'+
       '<button type="button" data-plus="'+i+'" aria-label="Increase quantity">+</button></span></div>'+
-      '<button class="btn gold" type="button" data-order="'+i+'">'+(/care kit/i.test(p.name)?'Order care kit on this site':'Pre-order on this site')+'</button>'+
-      '<button class="btn wa-card" type="button" data-order="'+i+'" aria-label="Order on this site: '+esc(curName(p,i))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>Order this crown here</button></div></article>';
+      '<button class="btn gold" type="button" data-order="'+i+'">'+(/care kit/i.test(p.name)?'Order care kit on this site':'Pre-order on this site')+'</button>' + '</div></article>';
   }).join('');
   cards.querySelectorAll('[data-inch]').forEach(function(b){
     b.addEventListener('click',function(){ var parts=b.dataset.inch.split(':'); selLen[+parts[0]]=+parts[1]; renderCards(); });
@@ -1123,8 +1209,6 @@ document.querySelectorAll('[data-pick]').forEach(function(a){
     for(var i=0;i<products.length;i++) if(products[i].name===a.dataset.pick){ addToBag(products[i].name, priceNum(products[i]), 1); }
   });
 });
-var phrase = '100% Human Hair ✦ Bobs & Long Wigs ✦ Straight 12–30 Inch, Price By Inches ✦ 13x4 HD Lace ✦ 180% Density ✦ Glueless ✦ Pickup in Al Nahda, Sharjah ✦ Nationwide Delivery ✦ Wig Care, Accessories & Bundles ✦ TikTok @crowneebysandra ✦ Crown Yourself, Queen ✦ ';
-document.getElementById('marquee').innerHTML = '<span>'+phrase.repeat(2)+'</span><span>'+phrase.repeat(2)+'</span>';
 document.getElementById('copy-dm').addEventListener('click',function(){
   if(!basket.length){
     document.getElementById('copied').textContent = 'Add a crown, accessory or bundle to your bag first, queen 👑';
