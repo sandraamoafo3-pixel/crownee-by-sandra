@@ -617,6 +617,119 @@ footer{background:var(--ink);color:#e8d9ba}
 .photo-step{background:#ffffff;border:1px solid var(--line);border-radius:16px;padding:16px}
 .photo-step b{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
 .photo-step span{font-size:.92rem;line-height:1.5}
+
+/* ===== One calm background + neat phone arrangement =====
+   Backgrounds: ONE cream page from top to bottom, white cards only,
+   black writing/buttons, one gold accent. No white/cream/nude blocks
+   changing colour section by section. */
+html,body{overflow-x:clip}
+body,nav,.hero,section,.acc,.meet,.why,.order,.reviews,.contact,#shop,#care,#faq{
+  background:var(--cream);border-top:0;border-bottom:0}
+nav{background:rgba(255,250,241,.97);border-bottom:1px solid var(--line)}
+.card,.acc-card,.acc-card.bundle,.spec-card,.step,.builder,.ladder,.review-box,
+.why-item,.contact-item,.brand-strip,.photo-how,.photo-step,.bag-box{
+  background:#ffffff;border:1px solid var(--line);box-shadow:none}
+.spec-rules{background:var(--cream);border:1px solid var(--line)}
+.ladder-row span,.swatch,.acc-brand{background:var(--cream);border:1px solid var(--line)}
+img{max-width:100%}
+
+/* Phone: everything in one tidy column rhythm, nothing squeezed */
+@media(max-width:700px){
+  body{padding-bottom:calc(88px + var(--bottom))}
+  .wrap{padding:0 16px}
+  section{padding:44px 0}
+  .sec-head{margin-bottom:24px}
+  .sec-head h2{font-size:1.85rem}
+  .sec-head p{font-size:.95rem}
+  .shop-note,.photo-note,.acc-note{font-size:.9rem;margin-bottom:22px}
+
+  nav .wrap{padding:0 14px;min-height:58px}
+  .logo{font-size:.8rem;letter-spacing:.08em;gap:8px}
+  .logo img{width:36px;height:36px}
+  .navlinks a:not(.nav-wa){display:none}
+  .navlinks a.nav-wa{padding:10px 16px;font-size:.68rem;min-height:44px}
+
+  .hero{padding:24px 16px 44px}
+  .hero-logo{width:min(300px,84vw);border-radius:18px}
+  .coming{margin-top:18px;font-size:.66rem}
+  .hero h1{font-size:2.2rem;margin:16px 0 8px}
+  .hero p{font-size:.98rem;max-width:34ch;margin-bottom:14px}
+  .price-note{font-size:.92rem;max-width:34ch;margin-bottom:20px;line-height:1.5}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:10px;max-width:340px;margin:0 auto}
+  .hero-cta .btn{width:100%;min-height:52px}
+  .hero-facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:340px;
+    margin:28px auto 0;padding-top:20px;font-size:.68rem}
+  .hero-facts span{background:#ffffff;border:1px solid var(--line);border-radius:999px;
+    padding:9px 6px;text-align:center}
+  .hero-facts span:last-child{grid-column:1/-1;justify-self:center;padding:9px 24px}
+
+  .ladder{padding:18px 14px;margin-bottom:24px}
+  .ladder-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ladder-row span{text-align:center;padding:9px 6px;font-size:.88rem}
+
+  .cats,.acc-cats{gap:8px;margin-bottom:24px}
+  .cat,.acc-cat{flex:1 1 42%;min-height:46px;padding:10px 6px;font-size:.72rem;text-align:center}
+
+  .cards{grid-template-columns:1fr;gap:20px;max-width:400px;margin:0 auto}
+  .card-media img{aspect-ratio:4/5}
+  .card-body{padding:20px 18px 22px;gap:8px}
+  .card h3{font-size:1.42rem}
+  .inches{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .inch-label{grid-column:1/-1}
+  .inch-btn{width:100%;min-height:46px;padding:9px 6px;font-size:.88rem}
+  .card .btn{min-height:52px}
+
+  .brand-strip{padding:20px 14px 16px;margin-bottom:26px}
+  .spec-grid{grid-template-columns:1fr;gap:16px;max-width:400px;margin:0 auto}
+  .spec-stage{aspect-ratio:16/10}
+  .spec-rules{padding:16px 14px}
+  .spec-actions{flex-direction:column;align-items:stretch;max-width:340px;margin:16px auto 0}
+  .spec-actions .btn{width:100%;min-height:50px}
+
+  .acc-group{margin-top:34px}
+  .acc-group-head{justify-content:center;text-align:center;margin-bottom:14px}
+  .acc-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .acc-tile{aspect-ratio:1}
+  .acc-body{padding:12px 10px 14px;gap:5px}
+  .acc-body h4{font-size:.96rem}
+  .acc-body p{font-size:.8rem}
+  .acc-brand{font-size:.7rem;padding:4px 8px}
+  .acc-includes{font-size:.76rem}
+  .acc-price{font-size:1.2rem}
+  .acc-card .qty-row{gap:6px}
+  .acc-card .stepper button{width:36px;height:40px}
+  .acc-card .btn{min-height:46px;padding:10px 6px;font-size:.64rem;letter-spacing:.06em}
+
+  .frames{grid-template-columns:1fr;max-width:300px;gap:30px}
+  .why-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .why-item{padding:20px 12px}
+  .care{gap:26px}
+  .care img{aspect-ratio:4/3}
+  .care ul{grid-template-columns:1fr 1fr;gap:8px 14px}
+  .care .btn{display:flex;width:100%;min-height:50px;margin:0 0 10px}
+
+  .steps{grid-template-columns:1fr;gap:12px;margin-bottom:26px}
+  .step{padding:20px 16px}
+  .builder{padding:22px 18px}
+  .bag-item{flex-wrap:wrap}
+  .bag-item .bi-name{flex:1 1 100%}
+  .review-box{padding:28px 20px}
+  .photo-how{padding:20px 16px;margin-top:30px}
+  .photo-steps{grid-template-columns:1fr}
+  summary{font-size:1.04rem}
+  .contact-grid{grid-template-columns:1fr;gap:12px}
+  .contact .logo-big{width:min(280px,80vw)}
+  .contact .btn{display:flex;width:min(340px,100%);min-height:50px;margin:10px auto 0}
+  footer{padding:40px 18px calc(28px + var(--bottom))}
+
+  .wa-float{right:14px;bottom:calc(14px + var(--bottom));padding:13px 18px;font-size:.74rem;min-height:50px}
+  .bag-bar{left:14px;bottom:calc(76px + var(--bottom));padding:12px 16px;font-size:.74rem;min-height:48px}
+}
+@media(max-width:380px){
+  .acc-body h4{font-size:.9rem}
+  .acc-card .btn{font-size:.6rem}
+  .hero h1{font-size:2rem}
+}
 </style>
 </head>
 <body>
