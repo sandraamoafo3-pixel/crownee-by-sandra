@@ -248,6 +248,9 @@ footer a{font-weight:700;color:var(--accent)}
 .checkout-btn{width:100%;min-height:58px;border:0;border-radius:999px;background:linear-gradient(135deg,#22a05a,#17603c);color:#fff;font-weight:800;font-size:1.125rem;box-shadow:0 10px 24px rgba(23,96,60,.32)}
 .checkout-note{margin:8px 0 0;text-align:center;font-size:.85rem;font-weight:600;color:var(--dim)}
 .continue-btn{width:100%;margin-top:10px;min-height:48px;border-radius:999px;border:1.5px solid var(--border);background:var(--cream-soft);font-weight:800;color:var(--text)}
+/* Falling crowns when the shop opens 👑 */
+.crown-fall{position:fixed;top:-52px;z-index:60;pointer-events:none;line-height:1;opacity:0;animation-name:crownFall;animation-timing-function:ease-in;animation-fill-mode:forwards;will-change:transform,opacity}
+@keyframes crownFall{0%{transform:translateY(0) rotate(0deg);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(112vh) rotate(320deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.crown-fall{display:none}html{scroll-behavior:auto}.cart-drawer,.cart-overlay{transition:none}.cart-bar.pulse{animation:none}}
 </style>
 </head>
@@ -1094,15 +1097,15 @@ document.getElementById('send-review').addEventListener('click',function(){
 /* Falling crowns when the shop opens */
 (function(){
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var glyphs = ['👑','💛','✨','🤍','👑'];
-  for(var i=0;i<14;i++){
+  var glyphs = ['👑','👑','💛','✨','👑'];
+  for(var i=0;i<18;i++){
     var s = document.createElement('span');
     s.className = 'crown-fall'; s.setAttribute('aria-hidden','true');
     s.textContent = glyphs[i % glyphs.length];
-    s.style.left = (Math.random()*92)+'vw';
-    s.style.fontSize = (18+Math.random()*22)+'px';
+    s.style.left = (2+Math.random()*88)+'vw';
+    s.style.fontSize = (20+Math.random()*22)+'px';
     s.style.animationDuration = (3+Math.random()*3)+'s';
-    s.style.animationDelay = (Math.random()*1.5)+'s';
+    s.style.animationDelay = (Math.random()*1.2)+'s';
     document.body.appendChild(s);
   }
   setTimeout(function(){
