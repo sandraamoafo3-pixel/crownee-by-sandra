@@ -363,8 +363,8 @@ footer a{font-weight:700;color:var(--accent)}
     <p class="note" id="panel-cart-text">Your cart is empty, queen — add a crown above 👑</p>
     <h3>Payment 💳</h3>
     <ul>
-      <li><strong>📱 BOTIM</strong> or <strong>💳 Card payment</strong> — choose in your cart. Totals are in <strong>AED</strong>.</li>
-      <li>After Sandra confirms on WhatsApp, she sends your BOTIM details or secure card link privately. Never type your card number here or in chat, queen.</li>
+      <li><strong>📱 BOTIM: +971 50 802 2047</strong> — pay to this Dubai number after Sandra confirms your order. Totals are in <strong>AED</strong>.</li>
+      <li><strong>💳 Card payment</strong> — Sandra sends your secure card link privately after she confirms. Never type your card number here or in chat, queen.</li>
     </ul>
     <h3>Delivery 🚚</h3>
     <ul>
@@ -399,7 +399,7 @@ footer a{font-weight:700;color:var(--accent)}
     <details><summary>Is it 100% human hair?</summary><p>Yes, queen — 100% human hair, soft and full with a natural hairline. Quality first, so your crown looks expensive and lasts.</p></details>
     <details><summary>Is pickup allowed?</summary><p>Yes, queen — pickup is allowed in Al Nahda, Sharjah. Choose pickup when you order on this site and Sandra will confirm the pickup time with you.</p></details>
     <details><summary>Where do you deliver?</summary><p>We deliver nationwide across the UAE for AED 30 — shown in your total when you order on this site. Or pick up free in Al Nahda, Sharjah.</p></details>
-    <details><summary>How do I pay?</summary><p>Choose <strong>📱 BOTIM</strong> or <strong>💳 Card payment</strong> in your cart, queen. Your total is shown here on the site. After checkout on WhatsApp and Sandra confirms your order, she sends your BOTIM details or your secure card payment link privately. Never type your card number on this site or in chat.</p></details>
+    <details><summary>How do I pay?</summary><p>Choose <strong>📱 BOTIM</strong> or <strong>💳 Card payment</strong> in your cart, queen. Your total is shown here on the site. BOTIM payment number: <strong>+971 50 802 2047</strong> (Dubai number) — pay after Sandra confirms your order on WhatsApp. For card, she sends your secure payment link privately. Never type your card number on this site or in chat.</p></details>
     <details><summary>What free gifts come with my wig?</summary><p>Every one wig comes with free gifts, queen 🎁 12″–14″: edge brush + customized cap. 16″–18″: customized cap, satin bonnet + edge brush. 20″–30″: customised lashes, crochet scrunchies from Pearl &amp; Yarn by Sandra, satin bonnet, cap, edge brush + melting band. Your free gifts are listed inside each wig on this site — choose your length on the wig and its gifts update right there, and they show again in your cart at checkout.</p></details>
     <details><summary>Do you sell customised lashes too?</summary><p>Yes, queen 👁️ Tap the <strong>👁️ Lashes</strong> button above the shop: Natural AED 25 · Wispy AED 29 · Volume AED 32 · Luxury Gold Box AED 35 — each pair in our customised CROWNEÉ lash box, priced here on the site, no DM for price. And with every 20″–30″ wig, a pair of customised lashes comes FREE inside your gift box 🎁</p></details>
     <details><summary>Can I buy accessories and bundles too?</summary><p>Yes, queen! Customised lashes, brushes &amp; combs, wig hair care, installation essentials, storage &amp; protection, styling tools and CROWNEÉ branded accessories — each priced here on the site. Buy them one by one, or save with the Complete Wig Care Kit, Wig Installation Kit or Luxury Wig Maintenance Kit bundle.</p></details>
@@ -455,10 +455,10 @@ footer a{font-weight:700;color:var(--accent)}
       <label>How will you pay?</label>
       <input type="hidden" id="f-pay" value="BOTIM">
       <div class="fulfil-row" role="group" aria-label="Payment method">
-        <button type="button" class="fulfil-btn" data-pay="BOTIM" aria-pressed="true">📱 BOTIM<small>Details sent privately</small></button>
+        <button type="button" class="fulfil-btn" data-pay="BOTIM" aria-pressed="true">📱 BOTIM<small>+971 50 802 2047</small></button>
         <button type="button" class="fulfil-btn" data-pay="Card payment" aria-pressed="false">💳 Card payment<small>Secure link sent privately</small></button>
       </div>
-      <p class="pay-note" id="pay-note">📱 BOTIM selected — Sandra will send the BOTIM payment details privately on WhatsApp after she confirms your order.</p>
+      <p class="pay-note" id="pay-note">📱 BOTIM selected — pay to <strong>+971 50 802 2047</strong> after Sandra confirms your order on WhatsApp, queen.</p>
       <div class="details-box">
         <h3>👑 Your details</h3>
         <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
@@ -476,7 +476,7 @@ footer a{font-weight:700;color:var(--accent)}
   </div>
   <div class="cart-foot">
     <button type="button" class="checkout-btn" id="copy-dm">✅ Checkout on WhatsApp</button>
-    <p class="checkout-note">Tap checkout → your order copies → paste it on WhatsApp to confirm 💬<br>Choose BOTIM or card above — payment details / secure card link are sent privately after confirmation.</p>
+    <p class="checkout-note">Tap checkout → your order copies → paste it on WhatsApp to confirm 💬<br>BOTIM: +971 50 802 2047 · Card: secure link sent privately after confirmation.</p>
     <p class="note" id="copied" role="status"></p>
     <button type="button" class="continue-btn" id="continue-shopping">← Continue shopping</button>
   </div>
@@ -1059,14 +1059,14 @@ document.querySelectorAll('[data-fulfil]').forEach(function(b){
     syncOrder();
   });
 });
-/* Payment choice: BOTIM or card — details/link sent privately after confirmation */
+/* Payment choice: BOTIM to Dubai number +971 50 802 2047, or card link sent privately */
 document.querySelectorAll('[data-pay]').forEach(function(b){
   b.addEventListener('click',function(){
     document.getElementById('f-pay').value = b.dataset.pay;
     document.querySelectorAll('[data-pay]').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
     document.getElementById('pay-note').textContent = b.dataset.pay === 'Card payment'
       ? '💳 Card payment selected — Sandra will send you a secure card payment link privately on WhatsApp after she confirms your order. Never type your card number here or in chat, queen.'
-      : '📱 BOTIM selected — Sandra will send the BOTIM payment details privately on WhatsApp after she confirms your order.';
+      : '📱 BOTIM selected — pay to +971 50 802 2047 after Sandra confirms your order on WhatsApp, queen.';
   });
 });
 /* Clear the red highlight as soon as the queen starts typing her details */
@@ -1119,7 +1119,7 @@ document.getElementById('copy-dm').addEventListener('click',function(){
     '\nPayment: ' + document.getElementById('f-pay').value +
     (document.getElementById('f-pay').value === 'Card payment'
       ? ' — please send me the secure card payment link.'
-      : ' — please send me the BOTIM payment details.') +
+      : ' to +971 50 802 2047.') +
     '\nI shopped on the site — please confirm my pre-order. Thank you!';
   copyText(msg, function(failed){
     document.getElementById('copied').textContent = failed ? failed :
