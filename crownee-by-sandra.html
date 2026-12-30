@@ -247,13 +247,10 @@ footer a{font-weight:700;color:var(--accent)}
 .details-box label{margin-top:12px}
 .details-box .req{color:#9b2226}
 .pay-note{margin:8px 0 0;font-size:.85rem;font-weight:700;color:var(--dim);line-height:1.45}
-.bank-box{margin-top:10px;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;font-size:.9rem;line-height:1.55}
-.bank-box h4{margin:0 0 8px;font-size:1rem;color:var(--accent)}
-.bank-box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
-.bank-box dt{font-weight:800;color:var(--dim)}
-.bank-box dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.bank-box .iban{letter-spacing:.02em}
-.copy-iban{margin-top:12px;width:100%;min-height:44px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--accent-soft),var(--accent));color:#fff;font-weight:800}
+.ziina-box{margin-top:10px;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;font-size:.9rem;line-height:1.55}
+.ziina-box h4{margin:0 0 8px;font-size:1rem;color:var(--accent)}
+.ziina-box p{margin:0}
+.ziina-btn{margin-top:12px;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:999px;background:linear-gradient(135deg,var(--accent-soft),var(--accent));color:#fff;font-weight:800;text-decoration:none;text-align:center;padding:0 16px}
 .pay-wide{grid-column:span 2}
 .field.err{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.18)}
 .cart-foot{padding:14px 18px calc(var(--bottom) + 16px);border-top:1.5px solid var(--border);background:#fffdf7}
@@ -364,7 +361,7 @@ footer a{font-weight:700;color:var(--accent)}
     <h2>How to order 👑</h2>
     <ol>
       <li>Pick your crown and length on its card, then tap <strong>🛒 Add to Cart</strong>.</li>
-      <li>In your cart, choose <strong>Pickup</strong> or <strong>Delivery</strong>, <strong>BOTIM</strong>, <strong>Card payment</strong> or <strong>Ziina bank transfer</strong>, and add your name &amp; mobile.</li>
+      <li>In your cart, choose <strong>Pickup</strong> or <strong>Delivery</strong>, <strong>BOTIM</strong>, <strong>Card payment</strong> or <strong>Pay with Ziina</strong>, and add your name &amp; mobile.</li>
       <li>Tap <strong>✅ Checkout on WhatsApp</strong>, then paste your order on WhatsApp to confirm.</li>
     </ol>
     <button type="button" class="btn btn-wa wide" data-open-cart style="min-height:56px;font-size:1.05rem">🛒 View my cart &amp; checkout</button>
@@ -373,20 +370,12 @@ footer a{font-weight:700;color:var(--accent)}
     <ul>
       <li><strong>📱 BOTIM: +971 50 802 2047</strong> — pay to this Dubai number after Sandra confirms your order. Totals are in <strong>AED</strong>.</li>
       <li><strong>💳 Card payment</strong> — Sandra sends your secure card link privately after she confirms. Never type your card number here or in chat, queen.</li>
-      <li><strong>🏦 Ziina bank transfer</strong> — pay to the Ziina Business account below after Sandra confirms your order.</li>
+      <li><strong>💳 Pay with Ziina</strong> — tap the button below after Sandra confirms your order, and enter your <strong>exact order total</strong> from your cart.</li>
     </ul>
-    <div class="bank-box">
-      <h4>🏦 Ziina Business account</h4>
-      <dl>
-        <dt>Receiver</dt><dd>Sandra Amoafo</dd>
-        <dt>Receiver’s address</dt><dd>Al Mansoor Tiger Building, 1808, Sharjah, UAE</dd>
-        <dt>Bank</dt><dd>Standard Chartered</dd>
-        <dt>Currency</dt><dd>AED</dd>
-        <dt>SWIFT Code</dt><dd>SCBLAEAD</dd>
-        <dt>IBAN</dt><dd class="iban">AE31 0446 4364 0000 0143 180</dd>
-      </dl>
-      <button type="button" class="copy-iban" data-copy-iban>📋 Copy IBAN</button>
-      <p class="note" data-iban-copied role="status"></p>
+    <div class="ziina-box">
+      <h4>💳 Pay with Ziina</h4>
+      <p>Tap below to pay Sandra securely with Ziina. Enter your <strong>exact order total</strong> — the total shown in your cart, queen 👑</p>
+      <a class="ziina-btn" href="https://pay.ziina.com/sandraamoafo3" target="_blank" rel="noopener">💳 Pay with Ziina</a>
     </div>
     <h3>Delivery 🚚</h3>
     <ul>
@@ -421,7 +410,7 @@ footer a{font-weight:700;color:var(--accent)}
     <details><summary>Is it 100% human hair?</summary><p>Yes, queen — 100% human hair, soft and full with a natural hairline. Quality first, so your crown looks expensive and lasts.</p></details>
     <details><summary>Is pickup allowed?</summary><p>Yes, queen — pickup is allowed in Al Nahda, Sharjah. Choose pickup when you order on this site and Sandra will confirm the pickup time with you.</p></details>
     <details><summary>Where do you deliver?</summary><p>We deliver nationwide across the UAE for AED 30 — shown in your total when you order on this site. Or pick up free in Al Nahda, Sharjah.</p></details>
-    <details><summary>How do I pay?</summary><p>Choose <strong>📱 BOTIM</strong>, <strong>💳 Card payment</strong> or <strong>🏦 Ziina bank transfer</strong> in your cart, queen. Your total is shown here on the site. BOTIM payment number: <strong>+971 50 802 2047</strong> (Dubai number) — pay after Sandra confirms your order on WhatsApp. For card, she sends your secure payment link privately. For Ziina, transfer in <strong>AED</strong> to <strong>Sandra Amoafo</strong>, Al Mansoor Tiger Building, 1808, Sharjah, UAE — Bank: <strong>Standard Chartered</strong>, SWIFT: <strong>SCBLAEAD</strong>, IBAN: <strong>AE31 0446 4364 0000 0143 180</strong>. Never type your card number on this site or in chat.</p></details>
+    <details><summary>How do I pay?</summary><p>Choose <strong>📱 BOTIM</strong>, <strong>💳 Card payment</strong> or <strong>💳 Pay with Ziina</strong> in your cart, queen. Your total is shown here on the site. BOTIM payment number: <strong>+971 50 802 2047</strong> (Dubai number) — pay after Sandra confirms your order on WhatsApp. For card, she sends your secure payment link privately. For Ziina, tap <a href="https://pay.ziina.com/sandraamoafo3" target="_blank" rel="noopener"><strong>Pay with Ziina</strong></a> after Sandra confirms your order and enter your <strong>exact order total</strong> from your cart. Never type your card number on this site or in chat.</p></details>
     <details><summary>What free gifts come with my wig?</summary><p>Every one wig comes with free gifts, queen 🎁 12″–14″: edge brush + customized cap. 16″–18″: customized cap, satin bonnet + edge brush. 20″–30″: customised lashes, crochet scrunchies from Pearl &amp; Yarn by Sandra, satin bonnet, cap, edge brush + melting band. Your free gifts are listed inside each wig on this site — choose your length on the wig and its gifts update right there, and they show again in your cart at checkout.</p></details>
     <details><summary>Do you sell customised lashes too?</summary><p>Yes, queen 👁️ Tap the <strong>👁️ Lashes</strong> button above the shop: Natural AED 25 · Wispy AED 29 · Volume AED 32 · Luxury Gold Box AED 35 — each pair in our customised CROWNEÉ lash box, priced here on the site, no DM for price. And with every 20″–30″ wig, a pair of customised lashes comes FREE inside your gift box 🎁</p></details>
     <details><summary>Can I buy accessories and bundles too?</summary><p>Yes, queen! Customised lashes, brushes &amp; combs, wig hair care, installation essentials, storage &amp; protection, styling tools and CROWNEÉ branded accessories — each priced here on the site. Buy them one by one, or save with the Complete Wig Care Kit, Wig Installation Kit or Luxury Wig Maintenance Kit bundle.</p></details>
@@ -479,21 +468,13 @@ footer a{font-weight:700;color:var(--accent)}
       <div class="fulfil-row" role="group" aria-label="Payment method">
         <button type="button" class="fulfil-btn" data-pay="BOTIM" aria-pressed="true">📱 BOTIM<small>+971 50 802 2047</small></button>
         <button type="button" class="fulfil-btn" data-pay="Card payment" aria-pressed="false">💳 Card payment<small>Secure link sent privately</small></button>
-        <button type="button" class="fulfil-btn pay-wide" data-pay="Ziina bank transfer" aria-pressed="false">🏦 Ziina bank transfer<small>Standard Chartered · AED</small></button>
+        <button type="button" class="fulfil-btn pay-wide" data-pay="Pay with Ziina" aria-pressed="false">💳 Pay with Ziina<small>Enter your exact order total</small></button>
       </div>
       <p class="pay-note" id="pay-note">📱 BOTIM selected — pay to <strong>+971 50 802 2047</strong> after Sandra confirms your order on WhatsApp, queen.</p>
-      <div class="bank-box" id="ziina-box" hidden>
-        <h4>🏦 Ziina Business account</h4>
-        <dl>
-          <dt>Receiver</dt><dd>Sandra Amoafo</dd>
-          <dt>Receiver’s address</dt><dd>Al Mansoor Tiger Building, 1808, Sharjah, UAE</dd>
-          <dt>Bank</dt><dd>Standard Chartered</dd>
-          <dt>Currency</dt><dd>AED</dd>
-          <dt>SWIFT Code</dt><dd>SCBLAEAD</dd>
-          <dt>IBAN</dt><dd class="iban">AE31 0446 4364 0000 0143 180</dd>
-        </dl>
-        <button type="button" class="copy-iban" data-copy-iban>📋 Copy IBAN</button>
-        <p class="note" data-iban-copied role="status"></p>
+      <div class="ziina-box" id="ziina-box" hidden>
+        <h4>💳 Pay with Ziina</h4>
+        <p>After Sandra confirms your order on WhatsApp, tap below and enter your exact order total: <strong id="ziina-total">AED 0</strong></p>
+        <a class="ziina-btn" href="https://pay.ziina.com/sandraamoafo3" target="_blank" rel="noopener">💳 Pay with Ziina</a>
       </div>
       <div class="details-box">
         <h3>👑 Your details</h3>
@@ -512,7 +493,7 @@ footer a{font-weight:700;color:var(--accent)}
   </div>
   <div class="cart-foot">
     <button type="button" class="checkout-btn" id="copy-dm">✅ Checkout on WhatsApp</button>
-    <p class="checkout-note">Tap checkout → your order copies → paste it on WhatsApp to confirm 💬<br>BOTIM: +971 50 802 2047 · Card: secure link sent privately · Ziina bank transfer details in your cart.</p>
+    <p class="checkout-note">Tap checkout → your order copies → paste it on WhatsApp to confirm 💬<br>BOTIM: +971 50 802 2047 · Card: secure link sent privately · Ziina: tap Pay with Ziina in your cart.</p>
     <p class="note" id="copied" role="status"></p>
     <button type="button" class="continue-btn" id="continue-shopping">← Continue shopping</button>
   </div>
@@ -1034,6 +1015,8 @@ function syncOrder(){
   document.getElementById('sum-subtotal').textContent = fmt(bagSubtotal());
   document.getElementById('sum-delivery').innerHTML = delivery ? fmt(30) : '<span class="free">Free pickup</span>';
   document.getElementById('total').textContent = fmt(bagSubtotal()+fee);
+  var ziinaTotal = document.getElementById('ziina-total');
+  if(ziinaTotal) ziinaTotal.textContent = fmt(bagSubtotal()+fee);
   document.getElementById('address-wrap').hidden = !delivery;
 }
 function renderBag(){
@@ -1095,25 +1078,17 @@ document.querySelectorAll('[data-fulfil]').forEach(function(b){
     syncOrder();
   });
 });
-/* Payment choice: BOTIM, card link sent privately, or Ziina bank transfer */
+/* Payment choice: BOTIM, card link sent privately, or Pay with Ziina */
 document.querySelectorAll('[data-pay]').forEach(function(b){
   b.addEventListener('click',function(){
     document.getElementById('f-pay').value = b.dataset.pay;
     document.querySelectorAll('[data-pay]').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
-    document.getElementById('ziina-box').hidden = b.dataset.pay !== 'Ziina bank transfer';
+    document.getElementById('ziina-box').hidden = b.dataset.pay !== 'Pay with Ziina';
     document.getElementById('pay-note').textContent = b.dataset.pay === 'Card payment'
       ? '💳 Card payment selected — Sandra will send you a secure card payment link privately on WhatsApp after she confirms your order. Never type your card number here or in chat, queen.'
-      : b.dataset.pay === 'Ziina bank transfer'
-      ? '🏦 Ziina bank transfer selected — transfer the total in AED to the account below after Sandra confirms your order on WhatsApp, queen.'
+      : b.dataset.pay === 'Pay with Ziina'
+      ? '💳 Pay with Ziina selected — after Sandra confirms your order on WhatsApp, tap Pay with Ziina below and enter your exact order total, queen.'
       : '📱 BOTIM selected — pay to +971 50 802 2047 after Sandra confirms your order on WhatsApp, queen.';
-  });
-});
-document.querySelectorAll('[data-copy-iban]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var note = b.parentElement.querySelector('[data-iban-copied]');
-    copyText('AE310446436400000143180', function(failed){
-      if(note) note.textContent = failed ? failed : '✅ IBAN copied, queen!';
-    });
   });
 });
 /* Clear the red highlight as soon as the queen starts typing her details */
@@ -1166,8 +1141,8 @@ document.getElementById('copy-dm').addEventListener('click',function(){
     '\nPayment: ' + document.getElementById('f-pay').value +
     (document.getElementById('f-pay').value === 'Card payment'
       ? ' — please send me the secure card payment link.'
-      : document.getElementById('f-pay').value === 'Ziina bank transfer'
-      ? ' — I will transfer to Sandra Amoafo, Standard Chartered, IBAN AE310446436400000143180 (AED).'
+      : document.getElementById('f-pay').value === 'Pay with Ziina'
+      ? ' — I will pay ' + document.getElementById('total').textContent + ' at https://pay.ziina.com/sandraamoafo3 after you confirm.'
       : ' to +971 50 802 2047.') +
     '\nI shopped on the site — please confirm my pre-order. Thank you!';
   copyText(msg, function(failed){
