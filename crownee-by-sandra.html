@@ -134,6 +134,16 @@ main{max-width:1024px;margin:0 auto;padding:0 18px 64px}
 .qty button:disabled{opacity:.4;cursor:not-allowed}
 .len-chip:disabled{opacity:.45;cursor:not-allowed}
 .desc{margin:4px 0 0;font-size:.875rem;color:var(--dim)}
+/* Crown details on every wig card: hair, lace, density, cap */
+.spec-grid{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.spec{min-width:0;background:var(--cream-soft);border:1px solid var(--border);border-radius:12px;padding:7px 9px;font-size:.8rem;font-weight:600;line-height:1.35}
+.spec b{display:block;color:var(--accent);font-size:.74rem}
+.policy-box{margin-top:12px;background:#fff8e8;border:1.5px dashed var(--border);border-radius:16px;padding:12px 16px}
+.policy-box p{margin:6px 0 0}
+.policy-box p:first-child{margin-top:0}
+.review-photos{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.review-photo{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;text-align:center;border-radius:50%/42%;background:linear-gradient(165deg,rgba(249,239,219,.95),rgba(247,231,195,.85));border:2px dashed var(--gold);color:var(--accent);font-size:.76rem;font-weight:800;line-height:1.3}
+.review-photo span{font-size:1.25rem;line-height:1}
 .includes{margin-top:6px;background:var(--cream-soft);border-radius:10px;padding:6px 9px;font-size:.72rem;line-height:1.45;color:var(--dim)}
 /* Free gifts live INSIDE each wig card (no separate gifts section),
    by the length chosen on that card */
@@ -402,8 +412,12 @@ footer a{font-weight:700;color:var(--accent)}
     <ol>
       <li>See her properly first, queen: swipe the <strong>📸 Photos</strong> on the crown, and tap the <strong>🎬 Video</strong> option to watch the lace, movement &amp; shine as each video lands. Then pick your length and tap <strong>🛒 Add to Cart</strong>.</li>
       <li>In your cart, choose <strong>Pickup</strong> or <strong>Delivery</strong>, <strong>BOTIM</strong>, <strong>Card payment</strong> or <strong>Pay with Ziina</strong>, and add your name &amp; mobile.</li>
-      <li>Tap <strong>✅ Checkout on WhatsApp</strong>, then paste your order on WhatsApp to confirm.</li>
+      <li>Tap <strong>✅ Checkout on WhatsApp</strong>, then paste your order on WhatsApp. Sandra confirms your <strong>cap size, pre-order time and deposit</strong> before you pay.</li>
     </ol>
+    <div class="policy-box" aria-label="Pre-order time and deposit rule">
+      <p>⏳ <strong>Pre-order time:</strong> Sandra confirms your estimated ready or delivery date on WhatsApp before you pay. Supplier and shipping times can change, queen — she will update you if your date moves.</p>
+      <p>💛 <strong>Deposit rule:</strong> Sandra confirms the deposit amount and remaining balance with your date. Your crown is reserved once the deposit is received; the balance is paid before pickup or delivery. Please do not pay until Sandra confirms your crown, cap size, date and deposit.</p>
+    </div>
     <button type="button" class="btn btn-wa wide" data-open-cart style="min-height:56px;font-size:1.05rem">🛒 View my cart &amp; checkout</button>
     <p class="note" id="panel-cart-text">Your cart is empty, queen — add a crown above 👑</p>
     <h3>Payment 💳</h3>
@@ -427,12 +441,19 @@ footer a{font-weight:700;color:var(--accent)}
 
   <!-- Reviews -->
   <section class="panel" aria-label="Customer reviews">
-    <h2>Reviews ⭐</h2>
+    <h2>Reviews &amp; customer photos ⭐</h2>
     <div class="stars" aria-hidden="true">★★★★★</div>
-    <p>Our first crowns are on their way, queen. Pre-order yours, slay in it, then share your photo and words — the first reviews will shine right here 👑</p>
+    <p>Our first crowns are on their way, queen. Pre-order yours, slay in it, then share your photo and words — real customer photos and reviews will shine right here 👑</p>
+    <div class="review-photos" aria-label="Customer photo spaces">
+      <div class="review-photo"><span aria-hidden="true">📸</span>Your crown photo here</div>
+      <div class="review-photo"><span aria-hidden="true">👑</span>First queens coming soon</div>
+      <div class="review-photo"><span aria-hidden="true">💛</span>Real reviews only</div>
+    </div>
     <p style="font-weight:700" id="leave-review-label">Leave a review 👇</p>
-    <p style="margin-top:4px;font-size:.875rem;color:var(--dim)">Send your photo + stars — Sandra will post it here 💛</p>
+    <p style="margin-top:4px;font-size:.875rem;color:var(--dim)">Send your photo, crown name + stars — Sandra will post it here after she checks it 💛</p>
     <div class="star-btns" role="group" aria-labelledby="leave-review-label" id="review-stars"></div>
+    <label for="review-crown">Which crown did you buy?</label>
+    <input class="field" id="review-crown" maxlength="80" placeholder="e.g. Bone Straight 22 inch">
     <label for="review-text">Your words (optional)</label>
     <textarea class="field" id="review-text" rows="2" maxlength="500" placeholder="Your review…"></textarea>
     <button type="button" class="btn btn-wa wide" id="send-review">📸 Send review on WhatsApp</button>
@@ -443,11 +464,13 @@ footer a{font-weight:700;color:var(--accent)}
   <section class="panel faq" aria-label="Frequently asked questions">
     <h2>FAQ ❓</h2>
     <details><summary>Can I watch a video of the wig?</summary><p>Yes, queen 🎬 Every crown has both <strong>📸 Photos</strong> and a <strong>🎬 Video</strong> option right on its card — tap <strong>Video</strong> (or swipe the photos). Videos are coming soon: as each one lands on its card, you will see the lace, movement and shine up close before you order. If a crown says “Video coming soon”, Sandra's real video of that piece is on its way to this same card.</p></details>
-    <details><summary>When are the crowns coming?</summary><p>Very soon, queen — pre-orders are open now on this site. Place your order here and Sandra will confirm your crown and update you as soon as it lands.</p></details>
+    <details><summary>How long is pre-order, and how does the deposit work?</summary><p>Pre-orders are open now, queen. Sandra confirms your estimated ready or delivery date, deposit amount and remaining balance on WhatsApp <strong>before you pay</strong>. Your crown is reserved once the deposit is received, and the balance is paid before pickup or delivery. Supplier and shipping times can change — if your date moves, Sandra will update you.</p></details>
+    <details><summary>What cap size, lace and density will I get?</summary><p>Every wig card shows its crown details, queen 👑 Human Hair crowns are <strong>13x4 HD lace, 180% density and glueless</strong>. Sandra confirms your cap size and fit with you before your pre-order is final — if you are unsure, tell her on WhatsApp before paying so she can help you check.</p></details>
     <details><summary>What do the pieces in stock, Pre-Order and Out of Stock mean?</summary><p>Every piece shows its stock right on the card, queen. 👑 <strong>Pre-Order Open</strong> — that is every piece right now, until Sandra's real stock lands: order now and Sandra confirms it for you. When real stock arrives, the card will show exactly how many pieces are left, ready to order now — 🟢 <strong>5 pieces in stock</strong>, or <strong>Only 3 pieces left</strong> when only a few remain, so don't sleep on her. 🔴 <strong>Out of Stock · 0 pieces</strong> — sold out for now, the order button switches off until it returns. Tap 👑 Human Hair, ✨ Futura &amp; Blend, 👁️ Lashes, 🎁 Bundles &amp; Kits or ✨ Essentials above the shop to browse one section at a time, queen.</p></details>
     <details><summary>Do you have long wigs too?</summary><p>Yes, baby — all types, all lengths! Every texture is priced by inches: 12″ AED 499 · 14″ AED 549 · 18″ AED 649 · 22″ AED 799 · 26″ AED 899 · 30″ AED 1,099 — just tap your length right on the wig's card, no scrolling below, and the price updates there. Short pixie curls are 12″ AED 499 and 14″ AED 549. Every price is shown on this site, no DM for price, queen.</p></details>
     <details><summary>Do you have Futura / blend wigs?</summary><p>Yes, queen ✨ Tap <strong>✨ Futura &amp; Blend</strong> above the shop. <strong>Futura</strong> is heat-friendly fibre — style her on low heat — from <strong>AED 149</strong> (12″–14″ bob AED 149/169 · burgundy waves 18″ AED 199 · 22″ AED 249 · 26″ AED 299). <strong>Blend</strong> mixes human hair with fibre for a softer, more natural feel, from <strong>AED 179</strong> (Burmese curly 12″ AED 179 · 14″ AED 199 · 18″ AED 249; highlight &amp; water wave 18″ AED 249 · 22″ AED 299 · 26″ AED 349 · 30″ AED 399). Pick your length right on the card — free gifts inside every wig, and every price is here on the site, no DM for price 💛</p></details>
-    <details><summary>How do I pre-order?</summary><p>Shop right here on this site, queen — pick your crown, see the price and total, then tap the green Checkout on WhatsApp button in your cart and paste your order for confirmation. No DM for price, please.</p></details>
+    <details><summary>How do I pre-order?</summary><p>Shop right here on this site, queen — pick your crown and length, see the price and total, then tap the green Checkout on WhatsApp button in your cart and paste your order. Sandra confirms your cap size, pre-order date and deposit before you pay. No DM for price, please.</p></details>
+    <details><summary>Can I return or exchange my wig?</summary><p>For hygiene, queen, a wig that has been worn, washed, styled, perfumed or had its lace cut cannot be returned or exchanged. If your crown arrives wrong or damaged, message Sandra the same day with a photo or video <strong>before wearing it or cutting the lace</strong>, and keep the packaging and free gifts together so she can check and help you.</p></details>
     <details><summary>Is it really glueless?</summary><p>Yes. 13x4 HD lace, 180% density, made to wear without glue. Put it on, melt the lace, and go. Want extra hold? Add the care kit.</p></details>
     <details><summary>Is it 100% human hair?</summary><p>The 👑 Human Hair crowns are, queen — 100% human hair, soft and full with a natural hairline. Quality first, so your crown looks expensive and lasts. The ✨ Futura &amp; Blend section is our budget-friendly line — pretty crowns for less.</p></details>
     <details><summary>Is pickup allowed?</summary><p>Yes, queen — pickup is allowed in Al Nahda, Sharjah. Choose pickup when you order on this site and Sandra will confirm the pickup time with you.</p></details>
@@ -535,7 +558,7 @@ footer a{font-weight:700;color:var(--accent)}
   </div>
   <div class="cart-foot">
     <button type="button" class="checkout-btn" id="copy-dm">✅ Checkout on WhatsApp</button>
-    <p class="checkout-note">Tap checkout → your order copies → paste it on WhatsApp to confirm 💬<br>BOTIM: +971 50 802 2047 · Card: secure link sent privately · Ziina: tap Pay with Ziina in your cart.</p>
+    <p class="checkout-note">Tap checkout → your order copies → paste it on WhatsApp 💬<br>Sandra confirms cap size, pre-order date &amp; deposit before you pay.<br>BOTIM: +971 50 802 2047 · Card: secure link sent privately · Ziina: tap Pay with Ziina in your cart.</p>
     <p class="note" id="copied" role="status"></p>
     <button type="button" class="continue-btn" id="continue-shopping">← Continue shopping</button>
   </div>
@@ -1038,6 +1061,29 @@ function freeGifts(inch){
   return ['Customised lashes','Crochet scrunchies from Pearl & Yarn by Sandra','Satin bonnet','Cap','Edge brush','Melting band'];
 }
 function giftText(p,i){ return p.lengths ? freeGifts(p.lengths[selLen[i]].inch).join(' · ') : ''; }
+/* Crown details on every wig card: cap size, lace type and density
+   are easy to see before ordering, without crowding the phone card.
+   Sandra confirms the exact cap fit before a pre-order is final. */
+function specBoxHTML(p){
+  if(!p.lengths) return '<p class="desc">'+esc(p.specs)+'</p>';
+  var hair, lace, density;
+  if(p.cat==='Futura'){
+    hair = 'Heat-friendly Futura fibre'; lace = 'Glueless lace'; density = 'Natural fullness';
+  } else if(p.cat==='Blend'){
+    hair = 'Human hair blend'; lace = 'Glueless lace'; density = 'Soft & full';
+  } else {
+    hair = '100% human hair'; lace = '13x4 HD lace'; density = '180% density';
+  }
+  var rows = [
+    ['Hair', hair],
+    ['Lace type', lace],
+    ['Density', density],
+    ['Cap size', 'Glueless · Sandra confirms your fit']
+  ];
+  return '<div class="spec-grid" aria-label="Crown details">'+rows.map(function(r){
+    return '<div class="spec"><b>'+esc(r[0])+'</b>'+esc(r[1])+'</div>';
+  }).join('')+'</div>';
+}
 /* The free gifts, listed inside the wig card itself */
 function giftBoxHTML(p,i){
   if(!p.lengths) return '';
@@ -1110,7 +1156,7 @@ function cardHTML(it){
     name = wigName(p,it.i); price = wigPrice(p,it.i); img = p.img;
     desc = p.desc;
     ribbon = '<span class="ribbon">'+esc(isOut ? 'Out of Stock' : p.tag)+'</span>';
-    extra = '<p class="desc">'+esc(p.lengths ? p.lengths[selLen[it.i]].inch+' inch · '+p.specs : p.specs)+'</p>';
+    extra = specBoxHTML(p);
     extra += giftBoxHTML(p,it.i);
     if(p.lengths){
       lenHTML = '<p class="len-label">Choose your length 👑</p>'+
@@ -1428,6 +1474,7 @@ document.getElementById('copy-dm').addEventListener('click',function(){
       : document.getElementById('f-pay').value === 'Pay with Ziina'
       ? ' — I will pay ' + document.getElementById('total').textContent + ' at https://pay.ziina.com/sandraamoafo3 after you confirm.'
       : ' to +971 50 802 2047.') +
+    '\nPlease confirm my cap size, pre-order date and deposit amount before I pay.' +
     '\nI shopped on the site — please confirm my pre-order. Thank you!';
   copyText(msg, function(failed){
     document.getElementById('copied').textContent = failed ? failed :
@@ -1446,9 +1493,11 @@ function renderReviewStars(){
 }
 renderReviewStars();
 document.getElementById('send-review').addEventListener('click',function(){
+  var crown = document.getElementById('review-crown').value.trim();
   var text = document.getElementById('review-text').value.trim();
   var msg = 'Hello Sandra 👑 My CROWNEÉ review: ' + '★'.repeat(reviewStars) + '☆'.repeat(5-reviewStars) + ' ('+reviewStars+'/5)' +
-    (text ? '\n'+text : '\nI bought: \nMy review: ') +
+    '\nI bought: ' + (crown || '') +
+    (text ? '\nMy review: '+text : '\nMy review: ') +
     '\n📸 I will send my photo here too — please post my photo review 👑';
   copyText(msg, function(failed){
     document.getElementById('review-copied').textContent = failed ? failed :
